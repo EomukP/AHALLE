@@ -17,10 +17,10 @@ AHALLE is distributed under the same license (GPL-2.0-only); see LICENSE.
 The complete corresponding source is published with every release.
 
 Modifications by EomukP are listed in CHANGELOG.md. In short: one generic module for
-Galaxy phones, instead of a separate port for each model, that makes its patched files
-on the phone from the phone's own stock files and makes them again after a firmware
+Galaxy devices, instead of a separate port for each model, that makes its patched files
+on the device from the device's own stock files and makes them again after a firmware
 update (the Samsung SEH backend was run on a Galaxy Z Fold7, a Galaxy S25 and a Galaxy S25+ only); support files for
-the Galaxy S26 Ultra and S26 FE firmware (analysed, not run on those phones); aptX HD,
+the Galaxy S26 Ultra and S26 FE firmware (analysed, not run on those devices); aptX HD,
 Adaptive, LL and Lossless selectable together; automatic re-apply at boot; a new app
 (io.github.eomukp.ahalle) with a codec screen; and an install screen in six languages.
 
@@ -33,15 +33,15 @@ Trademarks and affiliation
 
 Samsung software
   The module does not ship Samsung binaries. It is built from, and refuses to run
-  without, the exact stock files of the phone it was made for.
-  The patched files are made on the phone and are not distributed. Do not share them.
+  without, the exact stock files of the device it was made for.
+  The patched files are made on the device and are not distributed. Do not share them.
 
 Third-party software
   The AHALLE app uses only the Android framework.
 
   The module zip bundles Apktool 3.0.3 (generic/apktool.jar), converted to dex so it
-  can run on the phone. It is used to read and rebuild the Bluetooth app of the
-  phone it is installed on. It is not modified.
+  can run on the device. It is used to read and rebuild the Bluetooth app of the
+  device it is installed on. It is not modified.
     Apktool - Copyright (C) Apktool contributors
     Licensed under the Apache License, Version 2.0.
     https://github.com/iBotPeaches/Apktool

@@ -10,7 +10,7 @@
 
 ## Install messages
 
-If an install step fails, the phone is unchanged ("Your device is unchanged").
+If an install step fails, the device is unchanged ("Your device is unchanged").
 
 | Message | Meaning and what to do |
 |---|---|

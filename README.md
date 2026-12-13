@@ -5,7 +5,7 @@
 # AHALLE
 
 **aptX HD · Adaptive · LL · Lossless Enabler**<br>
-for Samsung Galaxy phones, as a KernelSU module
+for Samsung Galaxy devices, as a KernelSU module
 
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-5A3CC8)
 ![Device Galaxy (Snapdragon only)](https://img.shields.io/badge/device-Galaxy%20%28Snapdragon%20only%29-1E1B4B)
@@ -21,16 +21,16 @@ for Samsung Galaxy phones, as a KernelSU module
 
 AHALLE is built on [Shizuka](https://github.com/EmilyTsum/Shizuka), an experimental KernelSU
 module that enables aptX Adaptive, LL and a separate Lossless option on the Galaxy S25.
-Shizuka only works on the exact phone and firmware it was built for, so every other model
+Shizuka only works on the exact device and firmware it was built for, so every other model
 needs a port of its own.
 
-AHALLE is a single module for Galaxy phones, with no port per model. At install it reads the
-Bluetooth files already on your phone, finds where to patch, and makes the patched files
-right there on the phone. It enables aptX HD, Adaptive, LL and Lossless, which you pick in
+AHALLE is a single module for Galaxy devices, with no port per model. At install it reads the
+Bluetooth files already on your device, finds where to patch, and makes the patched files
+right there on the device. It enables aptX HD, Adaptive, LL and Lossless, which you pick in
 an app.
 
-> Made for Samsung Galaxy phones with a Snapdragon chip. Verified on a Galaxy Z Fold7
-> (SM-F966N), a Galaxy S25 (SM-S931N) and a Galaxy S25+ (SM-S936N). Phones with other chips
+> Made for Samsung Galaxy devices with a Snapdragon chip. Verified on a Galaxy Z Fold7
+> (SM-F966N), a Galaxy S25 (SM-S931N) and a Galaxy S25+ (SM-S936N). Devices with other chips
 > or from other brands will very likely not work.
 > It is not guaranteed to work, and the author is not responsible for problems it may
 > cause. Unofficial: not affiliated with Samsung or Qualcomm.
@@ -39,14 +39,14 @@ an app.
 
 - aptX HD, aptX Adaptive (HQ and LL) and aptX Lossless, selectable together with SBC, AAC,
   aptX and LDAC.
-- An app that shows the headset, the codec in use, and every codec the phone can send,
+- An app that shows the headset, the codec in use, and every codec the device can send,
   with sample rate and bit depth.
 - Patched files made again automatically after a firmware update.
 - Install screen and app in English, Korean, Japanese, Chinese, Spanish and French.
 
 ## Requirements
 
-- A Samsung Galaxy phone with a Snapdragon chip and KernelSU. The module uses KernelSU's
+- A Samsung Galaxy device with a Snapdragon chip and KernelSU. The module uses KernelSU's
   own busybox, so other root managers are not supported. Temporary root is fine; see
   Firmware updates.
 - Earphones, headphones or a speaker with aptX HD, Adaptive, LL or Lossless support.
@@ -61,7 +61,7 @@ an app.
 4. In the KernelSU module list, open AHALLE's Action and tap Enable. The AHALLE app on the
    home screen works too. Bluetooth disconnects for a few seconds while it is enabled.
 
-If a step fails, the screen says why and that your phone is unchanged. See
+If a step fails, the screen says why and that your device is unchanged. See
 [Troubleshooting](docs/TROUBLESHOOTING.md).
 
 ## Use
@@ -92,9 +92,7 @@ The app does not ask for location, storage, notifications or contacts.
 Install the new zip over the old one in KernelSU and reboot. Your choice to keep it
 enabled stays.
 
-KernelSU checks GitHub for a newer AHALLE module on its own, and GitHub can see your IP
-address. It only tells you; you choose whether to install. The in-app update check is
-separate and is off by default.
+KernelSU checks GitHub for a newer AHALLE module on its own. It only tells you; you choose whether to install. The in-app update check is separate and is off by default.
 
 ## Disable
 
@@ -118,11 +116,11 @@ settings and logs stay in `/data/adb/ahalle`; delete that folder if you want the
 
 ## Firmware updates
 
-Here "firmware" means your phone's own software, the build shown in Settings > About phone >
+Here "firmware" means your device's own software, the build shown in Settings > About phone >
 Software information > Build number. It does not mean your headset's firmware; updating the
 headset changes nothing for AHALLE.
 
-Patched files only fit the phone build they were made from. After a phone software update,
+Patched files only fit the device build they were made from. After a device software update,
 once root is back, AHALLE notices that the stock files changed, makes new patched files and
 applies them at that boot. If it cannot find the patch locations, it applies nothing,
 Bluetooth stays stock, and the app shows "Firmware not supported". Install a newer AHALLE
@@ -145,8 +143,8 @@ Firmware and Build together make the build number shown in Settings, for example
 
 ## Reports
 
-A report from any phone helps, whether it worked or not. This project was verified on one
-phone only, so results from other models and firmware builds are the most useful thing you
+A report from any device helps, whether it worked or not. This project was verified on three
+devices only, so results from other models and firmware builds are the most useful thing you
 can send.
 
 ### How to send one
@@ -173,20 +171,20 @@ If the install failed, also attach `/data/adb/ahalle/install.log`.
 
 ### What to include
 
-- Phone model and the build number from Settings > About phone > Software information.
+- Device model and the build number from Settings > About phone > Software information.
 - Your headset or speaker, the codec and sample rate you chose, and what you heard.
 - What you did, and what happened instead of what you expected.
 
 ### What the saved report contains
 
-- App and module version, phone model, build number, Android version, security patch.
+- App and module version, device model, build number, Android version, security patch.
 - Chip, audio HAL type, SELinux mode, and whether A2DP offload is disabled.
 - Hashes of the stock files AHALLE patched, the compatibility check, the install log
   and the last lines of the boot and watchdog logs.
 - The module status and the codecs the connected headset offers.
 
 The Bluetooth address of your headset is cut to its first three bytes (`xx:xx:xx`). The
-report is read-only and is written only on your phone. AHALLE never uploads the report; you
+report is read-only and is written only on your device. AHALLE never uploads the report; you
 decide whether to attach it. Look through the file before you post it.
 
 ## Documentation
@@ -217,4 +215,4 @@ See [docs/BUILD.md](docs/BUILD.md). GPL-2.0-only. AHALLE is a modified version o
 
 ## AI assistance
 
-This project was developed by EomukP using Claude (Anthropic's AI models) as coding assistants for writing and reviewing code, tests and documentation: mainly Claude Sonnet 5.5, with Claude Opus 5.5 as a secondary model. The patches were checked with the offline test suite and on real Galaxy Z Fold7, Galaxy S25 and Galaxy S25+ phones. Other phones have not been tested.
+This project was developed by EomukP using Claude (Anthropic's AI models) as coding assistants for writing and reviewing code, tests and documentation: mainly Claude Sonnet 5.5, with Claude Opus 5.5 as a secondary model. The patches were checked with the offline test suite and on real Galaxy Z Fold7, Galaxy S25 and Galaxy S25+ devices. Other devices have not been tested.

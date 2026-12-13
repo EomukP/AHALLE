@@ -5,7 +5,7 @@ AHALLE finds patch locations with recipes, not fixed addresses.
 - A recipe (`profiles/recipes/seh.json`, `aosp.json`, `apk-seh.json`, `apk-aosp.json`) lists
   each patch item with a symbol, an offset and the SHA-256 of a masked instruction window.
   The masks hide values that change between builds, such as addresses and stack sizes.
-- On the phone, `AhalleLocate` matches the recipe against the stock files. A moved item must
+- On the device, `AhalleLocate` matches the recipe against the stock files. A moved item must
   match exactly once inside its function. If any item is missing or ambiguous it stops and
   names the item; it never guesses.
 - Support for a new firmware is therefore: run the locator on the new files. If it finds
@@ -13,9 +13,9 @@ AHALLE finds patch locations with recipes, not fixed addresses.
 
 ## Reference templates
 
-The phone builds its own files from two templates, `module/profiles/seh.sh` and
+The device builds its own files from two templates, `module/profiles/seh.sh` and
 `module/profiles/aosp.sh` (with `profiles/seh/` and `profiles/aosp/`). They are named after
-the audio HAL type, not after a phone. Each was derived from one reference phone:
+the audio HAL type, not after a device. Each was derived from one reference device:
 
 | Template | Audio HAL | Derived from |
 |---|---|---|

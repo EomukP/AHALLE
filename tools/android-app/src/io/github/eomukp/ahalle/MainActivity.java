@@ -291,7 +291,7 @@ public final class MainActivity extends Activity {
     private static String tidy(String text) {
         String clean = text == null ? "" : text.replaceAll("(?im)^\\s*ahalle:\\s*", "").trim();
         if (clean.contains("did not inherit")) return "Bluetooth rejected it, so stock was restored. Retry; if it keeps failing, reboot.";
-        if (clean.contains("audio HAL not recognized")) return "This phone's Bluetooth audio HAL is not the one this build supports, so nothing was changed.";
+        if (clean.contains("audio HAL not recognized")) return "This device's Bluetooth audio HAL is not the one this build supports, so nothing was changed.";
         String[] lines = clean.split("\\n");
         return lines.length > 2 ? lines[0] + "\n" + lines[1] : clean;
     }
@@ -602,7 +602,7 @@ public final class MainActivity extends Activity {
             tip("starting".equals(errorKind) ? "AHALLE is still starting" : "session".equals(errorKind) ? "Module connection failed" : "AHALLE module unavailable", error);
             row("Request root and retry", "Request root and reconnect", () -> refresh(true));
             row("Open KernelSU", "Check AHALLE's root access in KernelSU", this::openKernelSu);
-            row("Report a problem", "Saves a report and opens the GitHub issue form", this::reportProblem);
+            row("Report a problem", "Saves a report and opens GitHub's new issue page. Reports of it working are welcome too.", this::reportProblem);
             row("Close", null, this::finish);
         } else {
             // A codec switch already shows on the headline card (progress, then the new codec); only problems get their own card.
@@ -851,18 +851,14 @@ public final class MainActivity extends Activity {
         section("If something seems wrong");
         row("Check again", "Reload module status", () -> perform("Checking", () -> { moduleStatus = api.call("control", 30, "status"); return "OK:Updated."; }), !working);
         row("Enable again", "Apply again, e.g. after Bluetooth restarts", this::activate, !working && !busyEnabling);
-        row("Save report", "Status report as a file for bug reports", this::saveReport, !working);
-        row("Report a problem", "Saves a report and opens the GitHub issue form", this::reportProblem, !working);
-        section("About this");
-        row("What does it do?", "Unlocks the aptX HD, Adaptive, LL and Lossless codecs that are disabled on Galaxy phones. System files are not modified; Disable or a reboot restores stock.", null);
-        row("Verified chips", "Verified only on Snapdragon (Qualcomm) Galaxy phones. Exynos models are not verified: a codec may not work.", null);
-        row("Test reports", "Tried it on another phone? Report the result, success or failure, with the model and firmware. Use Save report.", null);
+        row("Save report", "Saves the report as a file only. Use it to send the report somewhere other than GitHub.", this::saveReport, !working);
+        row("Report a problem", "Saves a report and opens GitHub's new issue page. Reports of it working are welcome too.", this::reportProblem, !working);
     }
     private boolean updateBusy;
     private void pickChannel() {
         List<String> labels = new ArrayList<>();
-        labels.add(T.t("Stable") + " · " + T.t("Tested releases only."));
-        labels.add(T.t("Beta") + " · " + T.t("New builds before they are final. May have bugs. You also get stable releases."));
+        labels.add(T.t("Stable") + "\n" + T.t("Final releases only."));
+        labels.add(T.t("Beta") + "\n" + T.t("Final releases and test builds.") + "\n" + T.t("Test builds may have problems."));
         choose("Update channel", labels, which -> {
             boolean beta = which == 1;
             if (beta == UpdateCheck.beta(this)) return;
@@ -894,7 +890,7 @@ public final class MainActivity extends Activity {
         LinearLayout head = Ui.row(this);
         LinearLayout words = Ui.column(this);
         words.addView(Ui.text(this, "Check for updates", 16, primary(), true));
-        words.addView(Ui.text(this, "Look for a newer AHALLE on GitHub when the app opens. GitHub can see your IP address.", 13, secondary(), false));
+        words.addView(Ui.text(this, "Look for a newer AHALLE on GitHub when the app opens.", 13, secondary(), false));
         head.addView(words, new LinearLayout.LayoutParams(0, WRAP, 1f));
         android.widget.Switch toggle = new android.widget.Switch(this);
         toggle.setChecked(UpdateCheck.enabled(this));
@@ -980,9 +976,17 @@ public final class MainActivity extends Activity {
         TextView version = Ui.text(this, T.f("Version %s", versionName()), 12, secondary(), false);
         version.setPadding(0, Ui.dp(this, 10), 0, 0); id.addView(version);
         add(id);
+        LinearLayout what = Ui.card(this, 20, 18);
+        what.addView(Ui.text(this, "What does it do?", 16, primary(), true));
+        what.addView(Ui.text(this, "Enables the aptX HD, Adaptive, LL and Lossless codecs that are disabled on Galaxy devices. System files are not modified; Disable or a reboot restores stock.", 13, secondary(), false));
+        add(what);
+        LinearLayout chips = Ui.card(this, 20, 18);
+        chips.addView(Ui.text(this, "Verified chips", 16, primary(), true));
+        chips.addView(Ui.text(this, "Verified only on Snapdragon (Qualcomm) Galaxy devices. Exynos models are not verified: a codec may not work.", 13, secondary(), false));
+        add(chips);
         LinearLayout credit = Ui.card(this, 20, 18);
         credit.addView(Ui.text(this, "Credits", 16, primary(), true));
-        credit.addView(Ui.text(this, "Based on Shizuka by EmilyTsum.\nAHALLE is a project that works on Galaxy phones as one module, instead of a separate port for each model. Made by EomukP.", 13, secondary(), false));
+        credit.addView(Ui.text(this, "Based on Shizuka by EmilyTsum.\nAHALLE is a project that runs on Galaxy devices as a single module, with no separate port for each model. Made by EomukP.", 13, secondary(), false));
         add(credit);
         LinearLayout legal = Ui.card(this, 20, 18);
         legal.addView(Ui.text(this, "License", 16, primary(), true));

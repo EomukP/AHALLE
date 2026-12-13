@@ -10,4 +10,4 @@ Two APK patches handle the LE Audio and Classic handoff.
   unknown profiles keep the stock active-device checks.
 
 Tests: 20736 cases for the handoff helper and 2592 for the patched APK logic. The effect on a
-phone with LE Audio earbuds was not measured here.
+device with LE Audio earbuds was not measured here.

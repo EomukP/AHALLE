@@ -52,7 +52,7 @@ t() {
   ko:upd4) echo '   기본 상태로 유지됩니다. 이 경우 새 펌웨어를 지원하는 AHALLE 버전이 나오면 다시 설치해 주세요.';;
   ko:undo) echo '문제가 생기면 앱에서 "비활성화"를 눌러 기본 상태로 되돌릴 수 있어요.';;
   ko:report) echo '시험해 보셨다면 성공 여부와 관계없이 기기 모델, 펌웨어, 결과를 알려 주세요. (앱의 "보고서 저장" 파일과 install.log 첨부)';;
-  ko:n1) echo 'AHALLE는 Snapdragon을 탑재한 삼성 갤럭시를 위해 제작되었습니다.';;
+  ko:n1) echo 'AHALLE는 Snapdragon을 탑재한 삼성 갤럭시 기기를 위해 제작되었습니다.';;
   ko:n2) echo '다른 칩을 탑재한 기기나 타사 기기에서는 동작하지 않을 가능성이 매우 높습니다.';;
   ko:n3) echo '동작을 보장하지 않으며, 사용으로 생기는 문제에 대해 제작자는 책임지지 않습니다.';;
   ko:end) echo '기기는 기본 상태 그대로예요.';;
@@ -97,7 +97,7 @@ t() {
   en:upd4) echo '   the device stays in its default state. Install the AHALLE version that supports the new firmware then.';;
   en:undo) echo 'If something goes wrong, tap "Disable" in the app to return to the default state.';;
   en:report) echo 'If you tried it, please report the result, success or failure, with your model and firmware. (Attach the app'\''s "Save report" file and install.log)';;
-  en:n1) echo 'AHALLE is made for Samsung Galaxy phones with a Snapdragon chip.';;
+  en:n1) echo 'AHALLE is made for Samsung Galaxy devices with a Snapdragon chip.';;
   en:n2) echo 'On devices with other chips, or from other brands, it is very likely not to work.';;
   en:n3) echo 'It is not guaranteed to work, and the author is not responsible for any problems caused by its use.';;
   en:end) echo 'Your device is unchanged.';;
@@ -187,7 +187,7 @@ t() {
   zh:upd4) echo '   保持默认状态。此时请在支持新固件的 AHALLE 版本发布后重新安装。';;
   zh:undo) echo '出现问题时，在应用中点击“停用”即可恢复默认状态。';;
   zh:report) echo '如果您已试用，无论成功或失败，请反馈机型、固件和结果。(请附上应用的“保存报告”文件和 install.log)';;
-  zh:n1) echo 'AHALLE 专为搭载骁龙芯片的三星 Galaxy 手机制作。';;
+  zh:n1) echo 'AHALLE 专为搭载骁龙芯片的三星 Galaxy 设备制作。';;
   zh:n2) echo '在搭载其他芯片的设备或其他品牌的设备上，很可能无法工作。';;
   zh:n3) echo '不保证可以正常运行，对因使用而产生的任何问题，作者概不负责。';;
   zh:end) echo '设备保持默认状态。';;
@@ -232,7 +232,7 @@ t() {
   es:upd4) echo '   el dispositivo queda en su estado predeterminado. Instala entonces la versión de AHALLE compatible con el nuevo firmware.';;
   es:undo) echo 'Si algo sale mal, toca "Desactivar" en la app para volver al estado predeterminado.';;
   es:report) echo 'Si lo probaste, informa del resultado, éxito o fallo, con tu modelo y firmware. (Adjunta el archivo "Guardar informe" de la app y install.log)';;
-  es:n1) echo 'AHALLE está hecho para teléfonos Samsung Galaxy con chip Snapdragon.';;
+  es:n1) echo 'AHALLE está hecho para dispositivos Samsung Galaxy con chip Snapdragon.';;
   es:n2) echo 'En dispositivos con otros chips o de otras marcas, es muy probable que no funcione.';;
   es:n3) echo 'No se garantiza que funcione y el autor no se hace responsable de los problemas causados por su uso.';;
   es:end) echo 'El dispositivo sigue en su estado predeterminado.';;
@@ -277,7 +277,7 @@ t() {
   fr:upd4) echo '   l'\''appareil reste à l'\''état par défaut. Installez alors la version d'\''AHALLE compatible avec le nouveau firmware.';;
   fr:undo) echo 'En cas de problème, touchez « Désactiver » dans l'\''application pour revenir à l'\''état par défaut.';;
   fr:report) echo 'Si vous l'\''avez essayé, signalez le résultat, succès ou échec, avec votre modèle et votre firmware. (Joignez le fichier « Enregistrer le rapport » de l'\''application et install.log)';;
-  fr:n1) echo 'AHALLE est conçu pour les téléphones Samsung Galaxy équipés d'\''une puce Snapdragon.';;
+  fr:n1) echo 'AHALLE est conçu pour les appareils Samsung Galaxy équipés d'\''une puce Snapdragon.';;
   fr:n2) echo 'Sur les appareils dotés d'\''autres puces ou d'\''autres marques, il est très probable qu'\''il ne fonctionne pas.';;
   fr:n3) echo 'Son fonctionnement n'\''est pas garanti et l'\''auteur n'\''est pas responsable des problèmes causés par son utilisation.';;
   fr:end) echo 'L'\''appareil reste à l'\''état par défaut.';;

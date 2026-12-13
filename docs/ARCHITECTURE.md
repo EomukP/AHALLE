@@ -4,7 +4,7 @@
 
 | Part | Where | Role |
 |---|---|---|
-| Generator | `generate.sh`, `generic/` | Builds the patched files on the phone (install, and again at boot after a firmware update) |
+| Generator | `generate.sh`, `generic/` | Builds the patched files on the device (install, and again at boot after a firmware update) |
 | Lifecycle scripts | `control.sh`, `apply.sh`, `boot-activate.sh`, `confirm.sh` | Mount, verify and roll back |
 | Watchers | `watchdog.sh`, `health.sh` | Restore stock if Bluetooth exits |
 | Policy and status tools | `policy.dex`, `status.dex` | Java helpers run with `app_process` |

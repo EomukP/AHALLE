@@ -7,9 +7,9 @@ if [ -f "$MODPATH/device-guard" ];then
  done < "$MODPATH/device-guard"
  now_model=$(getprop ro.product.model);now_build=$(getprop ro.build.version.incremental)
  ui_print "Built for: $guard_name ($guard_model), firmware $guard_build"
- ui_print "This phone: $now_model, firmware $now_build"
+ ui_print "This device: $now_model, firmware $now_build"
  if [ "$now_model" != "$guard_model" ] || [ "$now_build" != "$guard_build" ];then
-  abort 'Wrong phone or firmware: this module only installs on the device it was built for.'
+  abort 'Wrong device or firmware: this module only installs on the device it was built for.'
  fi
 fi
 # The generic package carries no patched files: this phone's own stock files are patched here.

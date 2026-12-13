@@ -1,6 +1,6 @@
 # What has been verified
 
-## On a real phone
+## On a real device
 
 Galaxy Z Fold7 (SM-F966N, firmware F966NKSUECZK5, build CP2A.260605.016, Android 17, KernelSU
 ksud samsung-v2.2): install, activation at boot, and by ear: aptX Adaptive at 44.1 and 96 kHz
@@ -15,11 +15,11 @@ Galaxy S25+ (SM-S936N, firmware S936NKSSEDZK1, build CP2A.260605.016, Android 17
 ksud samsung-v2.2): install, activation at boot, and by ear: aptX Adaptive at 96 kHz.
 
 On the S25 and the S25+, Zygisk was not installed and the Bluetooth "Umount modules" setting was not recorded.
-No other phone has been run.
+No other device has been run.
 
 ## Offline tests (`tools/verify_offline.py`)
 
-The suite runs without a phone. It includes:
+The suite runs without a device. It includes:
 
 | Area | Checks |
 |---|---|
@@ -35,7 +35,7 @@ The suite runs without a phone. It includes:
 - That the Lossless link really runs lossless (the status says "Unverified"). Selecting
   aptX Lossless and playing it was checked by ear.
 - The headset's buffering and the audio quality, which are not measured.
-- Exynos phones and other firmware: analysis only.
+- Exynos devices and other firmware: analysis only.
 
 ## Known behaviours
 

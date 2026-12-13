@@ -232,7 +232,7 @@ case "${1:-status}" in
   # Patch the HAL only when the phone clearly uses the path this build was made for.
   if [ -n "${HAL_KIND:-}" ];then
    phone_hal=$("$BB" sh "$MODDIR/hal-kind.sh" 2>/dev/null)||true
-   [ "$phone_hal" = "$HAL_KIND" ] || fail "audio HAL not recognized (this build needs '$HAL_KIND', the phone reports '${phone_hal:-none}')"
+   [ "$phone_hal" = "$HAL_KIND" ] || fail "audio HAL not recognized (this build needs '$HAL_KIND', the device reports '${phone_hal:-none}')"
   fi
   if config_exists;then "$BB" sh "$MODDIR/config.sh" validate;fi
   [ -f "$MODDIR/proofs/offline-ready" ] || fail 'offline integration proof missing'

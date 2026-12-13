@@ -2,7 +2,7 @@
 
 QHS is an optional Qualcomm high-speed Bluetooth link feature. Setting
 `classic_qhs_host_aware=true` turns on two bits of the local controller features
-(`1c7d7fcc31` to `1c7d7ffc31`) through a temporary overlay of the phone's own
+(`1c7d7fcc31` to `1c7d7ffc31`) through a temporary overlay of the device's own
 `/vendor/firmware/bt_nvm_loading.xml` (chip family Hamilton). Vendor storage is never changed.
 
 - It is on by default for the Samsung template; the AOSP template does not support it. At boot

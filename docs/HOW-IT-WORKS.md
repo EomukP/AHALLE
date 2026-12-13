@@ -2,7 +2,7 @@
 
 ## What is patched
 
-Three files of the phone's Bluetooth stack: the native library (`libbluetooth_jni.so`), the
+Three files of the device's Bluetooth stack: the native library (`libbluetooth_jni.so`), the
 audio HAL library (`libsehbluetooth_audio_session_aidl.so` on Samsung firmware,
 `libbluetooth_audio_session_aidl.so` on AOSP-style firmware) and `Bluetooth.apk`. AHALLE does
 not write to the system partitions. It makes patched copies and bind-mounts them over the
@@ -12,13 +12,13 @@ originals for the Bluetooth processes, so removing the mounts restores stock.
 
 The installer runs four steps and prints how long each took:
 
-1. Device check: model, firmware, and which audio HAL kind the phone has.
+1. Device check: model, firmware, and which audio HAL kind the device has.
 2. Locate: find the patch addresses in your stock files from a recipe of masked
    instruction-window hashes (see [ADDING-A-FIRMWARE.md](ADDING-A-FIRMWARE.md)).
 3. Audio files: build the patched native and HAL libraries.
 4. App files: patch the Bluetooth APK with Apktool.
 
-Nothing is mounted at install. If a step fails, the phone is unchanged.
+Nothing is mounted at install. If a step fails, the device is unchanged.
 
 ## Enable
 

@@ -4,7 +4,7 @@ The companion app of the AHALLE module. It is plain Android (`android.app.Activi
 third-party UI library) and talks only to the module's fixed root bridge.
 
 All user-facing text is English. The home screen shows the connected headset and the codec in use,
-one card per codec the phone can send (selectable ones open a rate and bit-depth choice), and the
+one card per codec the device can send (selectable ones open a rate and bit-depth choice), and the
 module state. Module, Advanced (additional delay) and About are reached from the home screen. The
 app supports system dark mode and window insets.
 

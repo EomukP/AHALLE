@@ -4,7 +4,7 @@ about: Playback and switching results from your device
 ---
 
 - AHALLE version:
-- Phone / firmware:
+- Device / firmware:
 - Earphones / speaker:
 - Codec / sample rate / bit depth:
 - Result (dropouts, noise, switching):
