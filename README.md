@@ -58,8 +58,12 @@ an app.
    It only reads your stock files and makes patched copies. Nothing is applied yet and
    nothing in the system is changed.
 3. Reboot and get root again.
-4. In the KernelSU module list, open AHALLE's Action and tap Enable. The AHALLE app on the
-   home screen works too. Bluetooth disconnects for a few seconds while it is enabled.
+4. Open the AHALLE app: tap AHALLE's Action in the KernelSU module list, or open the app
+   from the app launcher after granting it su access in KernelSU.
+5. In the app, tap Enable on the main screen ("Unavailable until enabled.") and confirm.
+
+You only need to enable it once; after that it applies itself at every boot. Bluetooth
+disconnects for a few seconds while it is enabled.
 
 If a step fails, the screen says why and that your device is unchanged. See
 [Troubleshooting](docs/TROUBLESHOOTING.md).
