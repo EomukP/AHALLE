@@ -68,6 +68,18 @@ The app remembers your last choice for each headset and selects it again when th
 connects. Once you have tapped Enable, AHALLE applies itself at every boot; you do not need
 to enable it again.
 
+## Permissions
+
+The app asks for as little as it can.
+
+| Permission | Why | If you refuse |
+|---|---|---|
+| Nearby devices | Android 12 and later. Lets the app notice when your headset connects, so it can set the codec you chose last time. Asked only while "Remember my codec" is on. | The app works, but it cannot restore your codec after a reconnect. |
+| Internet | Only for "Check for updates", which is off by default. It reads the latest release number from GitHub. | Nothing else uses the network. |
+| Root | Needed to read the module status and to change the codec. AHALLE uses the connection opened by KernelSU Action, or the su access you grant it. It can only call the module's own fixed scripts. | The app shows "AHALLE module unavailable". |
+
+The app does not ask for location, storage, notifications or contacts.
+
 ## Update the module
 
 Install the new zip over the old one in KernelSU and reboot. Your choice to keep it
@@ -120,9 +132,33 @@ Firmware and Build together make the build number shown in Settings, for example
 
 ## Reports
 
-Please report your result on any phone you try, working or not: model, firmware, which
-codecs showed up and which really played. In the app use Save report. The install log is
-`/data/adb/ahalle/install.log`.
+A report from any phone helps, whether it worked or not. This project was verified on one
+phone only, so results from other models and firmware builds are the most useful thing you
+can send.
+
+### How to send one
+
+1. Open the app, go to Settings and tap Save report. It writes a text file you can attach.
+2. Open a [test report](../../issues/new?template=test-report.md) on GitHub and fill in the form.
+3. Attach the saved file. If the install failed, also attach `/data/adb/ahalle/install.log`.
+
+### What to include
+
+- Phone model and the build number from Settings > About phone > Software information.
+- Your headset or speaker, the codec and sample rate you chose, and what you heard.
+- What you did, and what happened instead of what you expected.
+
+### What the saved report contains
+
+- App and module version, phone model, build number, Android version, security patch.
+- Chip, audio HAL type, SELinux mode, and whether A2DP offload is disabled.
+- Hashes of the stock files AHALLE patched, the compatibility check, the install log
+  and the last lines of the boot and watchdog logs.
+- The module status and the codecs the connected headset offers.
+
+The Bluetooth address of your headset is cut to its first three bytes (`xx:xx:xx`). The
+report is read-only and is written only on your phone. AHALLE never uploads the report; you
+decide whether to attach it. Look through the file before you post it.
 
 ## Documentation
 
