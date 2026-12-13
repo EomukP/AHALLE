@@ -102,11 +102,13 @@ the app shows "Firmware not supported". Install a newer AHALLE then.
 
 ## Tested devices
 
-| Device | Chip | Status |
-|---|---|---|
-| Galaxy Z Fold7 (SM-F966N) | Snapdragon | Verified on the device, with and without NyaZygisk and with Bluetooth "Umount modules" on and off; firmware-update regeneration verified |
-| Galaxy S26 Ultra (SM-S948U1) | Snapdragon | Files analysed on a PC; not run |
-| Galaxy S26 FE (SM-S741N) | Exynos | Files analysed on a PC; not run |
+| Device | Chip | Firmware | Build | Audio HAL | Status |
+|---|---|---|---|---|---|
+| Galaxy Z Fold7 (SM-F966N, KOO) | Snapdragon (SM8750) | F966NKSUECZK5 | CP2A.260605.016, Android 17, security patch 2026-11-05 | Samsung SEH | Verified on the device, with and without NyaZygisk and with Bluetooth "Umount modules" on and off; firmware-update regeneration verified |
+| Galaxy S26 Ultra (SM-S948U1) | Snapdragon | S948U1UEU5BZJA | CP2A.260605.016 | AOSP | Files analysed on a PC; not run |
+| Galaxy S26 FE (SM-S741N) | Exynos | not recorded | not recorded | Samsung SEH | Files analysed on a PC; not run |
+
+Tested with KernelSU (ksud samsung-v2.2).
 
 ## Reports
 

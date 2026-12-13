@@ -2,7 +2,8 @@
 
 ## On a real phone
 
-Galaxy Z Fold7 (SM-F966N, F966NKSUECZK5): install, activation at boot, and aptX Adaptive at
+Galaxy Z Fold7 (SM-F966N, firmware F966NKSUECZK5, build CP2A.260605.016, Android 17, KernelSU
+ksud samsung-v2.2): install, activation at boot, and aptX Adaptive at
 44.1 and 96 kHz by ear, with and without Zygisk and with "Umount modules" on and off.
 No other phone has been run.
 
