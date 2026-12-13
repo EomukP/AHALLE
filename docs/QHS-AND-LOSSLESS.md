@@ -11,6 +11,7 @@ QHS is an optional Qualcomm high-speed Bluetooth link feature. Setting
   overlay and checks the original controller response.
 - `config.sh controller-features` is a read-only query. `local_enabled` does not mean QHS was
   negotiated; the headset and the radio conditions decide.
-- Lossless is **not verified** in this project (the status shows "Unverified"). The original
+- Selecting aptX Lossless and playing it was checked by ear on the Fold7. Whether the link is
+  really negotiated as lossless is **not verified** (the status shows "Unverified"). The original
   Shizuka project measured Lossless with this option on a Galaxy S25; those measurements have
   not been repeated here.
