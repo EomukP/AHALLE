@@ -18,8 +18,8 @@ from ahalle.project import tool  # noqa: E402
 
 APP = ROOT / "tools/android-app"
 BUILD = ROOT / "build"
-VERSION_CODE = 22
-VERSION_NAME = "1.0.0-beta.1"
+VERSION_CODE = 23
+VERSION_NAME = "1.0.0-beta.2"
 PACKAGE = "io.github.eomukp.ahalle"
 
 

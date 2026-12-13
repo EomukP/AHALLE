@@ -11,7 +11,7 @@ from pathlib import Path
 from ahalle.artifacts import read_manifest, verify_native_validation
 from ahalle.profiles import load_profile
 from ahalle.validation import validate_evidence
-from build_settings_app import PACKAGE, VERSION_CODE, settings_sources_fingerprint
+from build_settings_app import PACKAGE, VERSION_CODE, VERSION_NAME, settings_sources_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
@@ -20,6 +20,25 @@ DIST = ROOT / "dist"
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def check_versions(settings_apk):
+    """The module, the app sources and the built APK must all carry the same version."""
+    prop = dict(line.split("=", 1) for line in (ROOT / "module/module.prop").read_text().splitlines() if "=" in line)
+    gradle = (ROOT / "tools/android-app/build.gradle").read_text()
+    manifest = (ROOT / "tools/android-app/AndroidManifest.xml").read_text()
+    problems = []
+    if prop.get("version") != VERSION_NAME or prop.get("versionCode") != str(VERSION_CODE):
+        problems.append(f"module.prop says {prop.get('version')} ({prop.get('versionCode')}), the app build says {VERSION_NAME} ({VERSION_CODE})")
+    if f"versionCode {VERSION_CODE}\n" not in gradle.replace("\r\n", "\n") or f"versionName '{VERSION_NAME}'" not in gradle:
+        problems.append("tools/android-app/build.gradle does not set the same versionCode and versionName")
+    if f'android:versionCode="{VERSION_CODE}"' not in manifest or f'android:versionName="{VERSION_NAME}"' not in manifest:
+        problems.append("tools/android-app/AndroidManifest.xml does not set the same versionCode and versionName")
+    with zipfile.ZipFile(settings_apk) as apk:
+        if VERSION_NAME.encode("utf-16-le") not in apk.read("AndroidManifest.xml"):
+            problems.append(f"the built settings APK does not carry versionName {VERSION_NAME}; rebuild it")
+    if problems:
+        raise ValueError("Version mismatch: " + "; ".join(problems))
 
 
 def main(generic=False):
@@ -173,6 +192,8 @@ def make_generic(stage):
 
 if __name__ == "__main__":
     try:
+        # Checked here, not in main(): tests call main() with a throwaway repository.
+        check_versions(BUILD / "AHALLE-settings.apk")
         main("--generic" in sys.argv)
     except (ValueError, OSError) as error:
         raise SystemExit(str(error)) from error

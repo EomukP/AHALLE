@@ -86,6 +86,10 @@ The app does not ask for location, storage, notifications or contacts.
 Install the new zip over the old one in KernelSU and reboot. Your choice to keep it
 enabled stays.
 
+KernelSU checks GitHub for a newer AHALLE module on its own, and GitHub can see your IP
+address. It only tells you; you choose whether to install. The in-app update check is
+separate and is off by default.
+
 ## Disable
 
 "Disable" in the app puts Bluetooth back to stock and stops it from coming back at boot. It

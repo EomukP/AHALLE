@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.0.0-beta.2
+
+- module.prop: updateJson points to update.json, so KernelSU can offer a newer release.
+- Fix: build.gradle set versionCode and versionName, which overrode the manifest, so the
+  beta.1 app reported 1.0.0. The build now keeps them in step, and packaging checks that
+  the app version equals the module version.
+- Fix: the home title wraps to two lines instead of being cut off on narrow screens.
+
+## 1.0.0-beta.1
+
+First public test build. Added to what the 1.0.0 notes below list:
+
+- Update check (off by default): reads the GitHub releases list at most once a day, with a
+  Stable channel (releases only) and a Beta channel (pre-releases too), ordered by SemVer.
+  It only notifies; it never downloads or installs.
+- The root bridge: a live bridge for the same app is reused instead of being restarted,
+  and the app follows a newer bridge once if its session ended. The start is logged in
+  state/settings-bridge-starts.log.
+- After boot the app waits up to 30 seconds for the bridge before asking for root, and
+  the codec restore waits for the bridge as well.
+- Settings: Report a problem (saves the report and opens the issue form).
+- App icon: adaptive icon with a monochrome layer for themed icons.
+
 ## 1.0.0
 
 First release of AHALLE.
