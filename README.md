@@ -81,6 +81,15 @@ Please report your result on any phone you try, working or not: model, firmware,
 codecs showed up and which really played. In the app use Save report. The install log is
 `/data/adb/ahalle/install.log`.
 
+## Documentation
+
+- [How it works](docs/HOW-IT-WORKS.md)
+- [What AHALLE changes](docs/WHAT-IS-PATCHED.md)
+- [What has been verified](docs/VERIFICATION.md)
+- [Adding a firmware](docs/ADDING-A-FIRMWARE.md)
+- [Build](docs/BUILD.md)
+- [Configuration](config/CONFIG-GUIDE.txt)
+
 ## Build and license
 
 See [docs/BUILD.md](docs/BUILD.md). GPL-2.0-only. AHALLE is a modified version of Shizuka by
