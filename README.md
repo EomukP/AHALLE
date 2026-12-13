@@ -95,10 +95,15 @@ settings and logs stay in `/data/adb/ahalle`; delete that folder if you want the
 
 ## Firmware updates
 
-Patched files only fit the firmware they were made from. After an update, once root is back,
-AHALLE notices that the stock files changed, makes new patched files and applies them at that
-boot. If it cannot find the patch locations, it applies nothing, Bluetooth stays stock, and
-the app shows "Firmware not supported". Install a newer AHALLE then.
+Here "firmware" means your phone's own software, the build shown in Settings > About phone >
+Software information > Build number. It does not mean your headset's firmware; updating the
+headset changes nothing for AHALLE.
+
+Patched files only fit the phone build they were made from. After a phone software update,
+once root is back, AHALLE notices that the stock files changed, makes new patched files and
+applies them at that boot. If it cannot find the patch locations, it applies nothing,
+Bluetooth stays stock, and the app shows "Firmware not supported". Install a newer AHALLE
+then.
 
 ## Tested devices
 
@@ -109,6 +114,9 @@ the app shows "Firmware not supported". Install a newer AHALLE then.
 | Galaxy S26 FE (SM-S741N) | Exynos | not recorded | not recorded | Samsung SEH | Files analysed on a PC; not run |
 
 Tested with KernelSU (ksud samsung-v2.2).
+
+Firmware and Build together make the build number shown in Settings, for example
+`CP2A.260605.016.F966NKSUECZK5` on the Fold7.
 
 ## Reports
 
