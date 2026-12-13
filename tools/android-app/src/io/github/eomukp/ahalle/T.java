@@ -63,6 +63,9 @@ final class T {
         add("Open", "열기", "開く", "打开", "Abrir", "Ouvrir");
         add("You have the latest version.", "최신 버전입니다.", "最新バージョンです。", "已是最新版本。", "Tienes la última versión.", "Vous avez la dernière version.");
         add("Could not check for updates.", "업데이트를 확인하지 못했습니다.", "アップデートを確認できませんでした。", "无法检查更新。", "No se pudo buscar actualizaciones.", "Impossible de rechercher des mises à jour.");
+        add("Report a problem", "문제 신고", "問題を報告", "报告问题", "Informar de un problema", "Signaler un problème");
+        add("Saves a report and opens the GitHub issue form", "보고서를 저장하고 GitHub 이슈 양식을 엽니다", "レポートを保存し、GitHub の Issue フォームを開きます", "保存报告并打开 GitHub 问题表单", "Guarda un informe y abre el formulario de incidencias de GitHub", "Enregistre un rapport et ouvre le formulaire de ticket GitHub");
+        add("Report saved. Attach it to the issue.", "보고서를 저장했습니다. 이슈에 첨부하세요.", "レポートを保存しました。Issue に添付してください。", "报告已保存。请将其附加到问题中。", "Informe guardado. Adjúntalo a la incidencia.", "Rapport enregistré. Joignez-le au ticket.");
         add("SAMPLE RATE · kHz", "샘플링 레이트 · kHz", "サンプリングレート · kHz", "采样率 · kHz", "FRECUENCIA DE MUESTREO · kHz", "FRÉQUENCE D'ÉCHANTILLONNAGE · kHz");
         add("BIT DEPTH", "비트 심도", "ビット深度", "位深", "PROFUNDIDAD DE BITS", "PROFONDEUR DE BITS");
         add("Low latency", "저지연", "低遅延", "低延迟", "Baja latencia", "Faible latence");

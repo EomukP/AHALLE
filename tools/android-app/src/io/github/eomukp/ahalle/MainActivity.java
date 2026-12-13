@@ -592,6 +592,7 @@ public final class MainActivity extends Activity {
             tip("session".equals(errorKind) ? "Module connection failed" : "AHALLE module unavailable", error);
             row("Request root and retry", "Request root and reconnect", () -> refresh(true));
             row("Open KernelSU", "Check AHALLE's root access in KernelSU", this::openKernelSu);
+            row("Report a problem", "Saves a report and opens the GitHub issue form", this::reportProblem);
             row("Close", null, this::finish);
         } else {
             // A codec switch already shows on the headline card (progress, then the new codec); only problems get their own card.
@@ -670,14 +671,14 @@ public final class MainActivity extends Activity {
             notice.addView(Ui.text(this, "This firmware is not supported yet", 17, 0xFFFFFFFF, true));
             notice.addView(Ui.text(this, "AHALLE could not make its files for the new firmware. Nothing was changed and Bluetooth is in its default state.", 13, 0xE6FFFFFF, false));
             notice.addView(Ui.text(this, "Install the AHALLE version that supports this firmware when it is released.", 13, 0xE6FFFFFF, false));
-            TextView save = Ui.text(this, "Save report", 16, 0xFFB91C1C, true);
+            TextView save = Ui.text(this, "Report a problem", 16, 0xFFB91C1C, true);
             save.setGravity(Gravity.CENTER);
             save.setBackground(Ui.box(this, 0xFFFFFFFF, 14));
             save.setPadding(0, Ui.dp(this, 13), 0, Ui.dp(this, 13));
             LinearLayout.LayoutParams saveParams = new LinearLayout.LayoutParams(MATCH, WRAP);
             saveParams.topMargin = Ui.dp(this, 14);
             notice.addView(save, saveParams);
-            if (!working) Ui.tap(notice, this::saveReport);
+            if (!working) Ui.tap(notice, this::reportProblem);
             add(notice);
         }
         if (!loading && !enabling) codecCards();
@@ -806,6 +807,7 @@ public final class MainActivity extends Activity {
         row("Check again", "Reload module status", () -> perform("Checking", () -> { moduleStatus = api.call("control", 30, "status"); return "OK:Updated."; }), !working);
         row("Enable again", "Apply again, e.g. after Bluetooth restarts", this::activate, !working && !busyEnabling);
         row("Save report", "Status report as a file for bug reports", this::saveReport, !working);
+        row("Report a problem", "Saves a report and opens the GitHub issue form", this::reportProblem, !working);
         section("About this");
         row("What does it do?", "Unlocks the aptX HD, Adaptive, LL and Lossless codecs that are disabled on Galaxy phones. System files are not modified; Disable or a reboot restores stock.", null);
         row("Verified chips", "Verified only on Snapdragon (Qualcomm) Galaxy phones. Exynos models are not verified: a codec may not work.", null);
@@ -856,6 +858,10 @@ public final class MainActivity extends Activity {
         });
     }
     private String report;
+    private boolean openIssueAfterSave;
+    private static final String ISSUE_FORM = "https://github.com/EomukP/AHALLE/issues/new?template=test-report.md";
+    /** Saves the report like Save report, then opens the empty GitHub issue form; nothing is put in the address. */
+    private void reportProblem() { openIssueAfterSave = true; saveReport(); }
     private void saveReport() {
         workers.execute(() -> {
             String facts;
@@ -873,19 +879,26 @@ public final class MainActivity extends Activity {
             ui.post(() -> {
                 report = masked;
                 Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/plain").putExtra(Intent.EXTRA_TITLE, "ahalle-report.txt");
-                try { startActivityForResult(intent, 31); } catch (Exception e) { dialog("Something went wrong", clean(e)); }
+                try { startActivityForResult(intent, 31); } catch (Exception e) { openIssueAfterSave = false; dialog("Something went wrong", clean(e)); }
             });
         });
     }
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request != 31 || result != RESULT_OK || data == null || data.getData() == null || report == null) return;
+        if (request != 31) return;
+        final boolean openIssue = openIssueAfterSave; openIssueAfterSave = false;
+        if (result != RESULT_OK || data == null || data.getData() == null || report == null) return;
         final android.net.Uri uri = data.getData(); final String body = report; report = null;
         workers.execute(() -> {
             String outcome;
-            try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) { out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8)); outcome = "Report saved."; }
+            boolean saved = false;
+            try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) { out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8)); outcome = "Report saved."; saved = true; }
             catch (Exception e) { outcome = clean(e); }
-            final String shown = outcome; ui.post(() -> toast(shown));
+            final String shown = outcome; final boolean open = openIssue && saved;
+            ui.post(() -> {
+                toast(open ? "Report saved. Attach it to the issue." : shown);
+                if (open) { try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(ISSUE_FORM))); } catch (Exception e) { toast("Something went wrong"); } }
+            });
         });
     }
     private void activate() {
