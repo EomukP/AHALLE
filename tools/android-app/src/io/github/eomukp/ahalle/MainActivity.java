@@ -981,7 +981,7 @@ public final class MainActivity extends Activity {
         add(id);
         LinearLayout credit = Ui.card(this, 20, 18);
         credit.addView(Ui.text(this, "Credits", 16, primary(), true));
-        credit.addView(Ui.text(this, "Based on Shizuka by EmilyTsum.\nPorted to the Galaxy Z Fold7 and extended by EomukP.", 13, secondary(), false));
+        credit.addView(Ui.text(this, "Based on Shizuka by EmilyTsum.\nAHALLE is a project that works on Galaxy phones as one module, instead of a separate port for each model. Made by EomukP.", 13, secondary(), false));
         add(credit);
         LinearLayout legal = Ui.card(this, 20, 18);
         legal.addView(Ui.text(this, "License", 16, primary(), true));
