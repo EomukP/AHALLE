@@ -8,7 +8,7 @@
 for Samsung Galaxy phones, as a KernelSU module
 
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-5A3CC8)
-![Device Galaxy Z Fold7](https://img.shields.io/badge/device-Galaxy%20Z%20Fold7-1E1B4B)
+![Device Galaxy (Snapdragon only)](https://img.shields.io/badge/device-Galaxy%20%28Snapdragon%20only%29-1E1B4B)
 ![Codec aptX HD, Adaptive, LL, Lossless](https://img.shields.io/badge/codec-aptX%20HD%20%7C%20Adaptive%20%7C%20LL%20%7C%20Lossless-0F766E)
 ![Root KernelSU](https://img.shields.io/badge/root-KernelSU-374151)
 ![License GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-2563EB)
