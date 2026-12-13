@@ -905,6 +905,15 @@ public final class MainActivity extends Activity {
         updateBusy = true;
         workers.execute(() -> { UpdateCheck.run(getApplicationContext()); ui.post(() -> { updateBusy = false; render(); }); });
     }
+    /** Tells the user a newer release exists and offers to open its GitHub page. Nothing is downloaded. */
+    private void offerUpdate(String version) {
+        final String url = UpdateCheck.pageUrl(this);
+        AlertDialog.Builder box = new AlertDialog.Builder(this).setTitle(T.f("AHALLE %s is available", version));
+        if (url != null) box.setPositiveButton(T.t("Open release page"), (dialog, which) -> {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); } catch (Exception e) { toast("Something went wrong"); }
+        });
+        box.setNegativeButton(T.t("Later"), null).show();
+    }
     private void checkUpdateNow() {
         if (updateBusy) return;
         updateBusy = true; render();
@@ -912,7 +921,10 @@ public final class MainActivity extends Activity {
             final boolean done = UpdateCheck.run(getApplicationContext());
             ui.post(() -> {
                 updateBusy = false;
-                toast(!done ? "Could not check for updates." : UpdateCheck.newerVersion(this, versionName()) != null ? T.f("AHALLE %s is available", UpdateCheck.newerVersion(this, versionName())) : "You have the latest version.");
+                final String newer = done ? UpdateCheck.newerVersion(this, versionName()) : null;
+                if (!done) toast("Could not check for updates.");
+                else if (newer == null) toast("You have the latest version.");
+                else offerUpdate(newer);
                 render();
             });
         });

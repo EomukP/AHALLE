@@ -58,6 +58,8 @@ final class T {
         add("Updates", "업데이트", "アップデート", "更新", "Actualizaciones", "Mises à jour");
         add("Check for updates", "업데이트 확인", "アップデートを確認", "检查更新", "Buscar actualizaciones", "Rechercher des mises à jour");
         add("Look for a newer AHALLE on GitHub when the app opens.", "앱을 열 때 GitHub에서 새 AHALLE가 있는지 확인합니다.", "アプリを開くときに GitHub で新しい AHALLE を確認します。", "打开应用时在 GitHub 上查找新版 AHALLE。", "Busca una versión más reciente de AHALLE en GitHub al abrir la app.", "Recherche une version plus récente d'AHALLE sur GitHub à l'ouverture de l'app.");
+        add("Open release page", "릴리스 페이지 열기", "リリースページを開く", "打开发布页面", "Abrir la página de la versión", "Ouvrir la page de la version");
+        add("Later", "나중에", "あとで", "稍后", "Más tarde", "Plus tard");
         add("Check now", "지금 확인", "今すぐ確認", "立即检查", "Comprobar ahora", "Vérifier maintenant");
         add("AHALLE %s is available", "AHALLE %s 버전이 있습니다", "AHALLE %s が利用可能です", "AHALLE %s 已发布", "AHALLE %s está disponible", "AHALLE %s est disponible");
         add("Open", "열기", "開く", "打开", "Abrir", "Ouvrir");

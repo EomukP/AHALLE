@@ -5,6 +5,7 @@
 - The "About this" section moved from Settings to the About tab.
 - The update channel dialog lists each channel on its own line.
 - The credits text is English in every language.
+- Check now offers to open the release page when a newer version is found.
 
 ## 1.0.0-beta.2
 
