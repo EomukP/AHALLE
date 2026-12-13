@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_bg">#EEF0FF</color>
+    <color name="ic_bar1">#0F9F8F</color>
+    <color name="ic_bar2">#14B8A6</color>
+    <color name="ic_bar3">#6D4FD8</color>
+    <color name="ic_bar4">#8B6CF0</color>
+    <color name="ic_bar5">#1E1B4B</color>
+</resources>
