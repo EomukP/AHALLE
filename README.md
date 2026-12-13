@@ -84,8 +84,10 @@ codecs showed up and which really played. In the app use Save report. The instal
 ## Documentation
 
 - [How it works](docs/HOW-IT-WORKS.md)
+- [Architecture](docs/ARCHITECTURE.md)
 - [What AHALLE changes](docs/WHAT-IS-PATCHED.md)
 - [What has been verified](docs/VERIFICATION.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Adding a firmware](docs/ADDING-A-FIRMWARE.md)
 - [Build](docs/BUILD.md)
 - [Configuration](config/CONFIG-GUIDE.txt)
