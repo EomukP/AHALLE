@@ -16,13 +16,13 @@ This project is a modified version of Shizuka.
 AHALLE is distributed under the same license (GPL-2.0-only); see LICENSE.
 The complete corresponding source is published with every release.
 
-Modifications by EomukP are listed in CHANGELOG.md. In short: a Galaxy Z Fold7
-(SM-F966N) backend; one generic module that makes its patched files on the phone from
-the phone's own stock files and makes them again after a firmware update; support
-files for the Galaxy S26 Ultra and S26 FE firmware (analysed, not run on those
-phones); aptX HD, Adaptive, LL and Lossless selectable together; automatic re-apply
-at boot; a new app (io.github.eomukp.ahalle) with a codec screen; and an install
-screen in six languages.
+Modifications by EomukP are listed in CHANGELOG.md. In short: one generic module for
+Galaxy phones, instead of a separate port for each model, that makes its patched files
+on the phone from the phone's own stock files and makes them again after a firmware
+update (the Samsung SEH backend was run on a Galaxy Z Fold7 only); support files for
+the Galaxy S26 Ultra and S26 FE firmware (analysed, not run on those phones); aptX HD,
+Adaptive, LL and Lossless selectable together; automatic re-apply at boot; a new app
+(io.github.eomukp.ahalle) with a codec screen; and an install screen in six languages.
 
 Trademarks and affiliation
   This is an unofficial community project. It is not made, endorsed or supported
