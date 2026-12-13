@@ -1,0 +1,1556 @@
+{
+ "failed": {},
+ "items": {
+  "define.AHALLE_ADDR_ALARM_NEW": {
+   "k": "sym",
+   "name": "_ZL18alarm_new_internalPKcb.llvm.8025006850279257576",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_ALARM_SET": {
+   "k": "sym",
+   "name": "_ZL18alarm_set_internalP7alarm_tmPFvPvES1_P13fixed_queue_tb.llvm.8025006850279257576",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "4c797558f96bb7a346eca67f389fe87ba78111ac21e2fe69a94b1ba392f2aee7",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_APTX_CTOR": {
+   "k": "sym",
+   "name": "_ZN19A2dpCodecConfigAptxC1E26btav_a2dp_codec_priority_t",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "b64b12b89336e8830062a2baebc768f8481d09b4067cf8687d28923aecb4b77f",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_APTX_HD_CTOR": {
+   "k": "sym",
+   "name": "_ZN21A2dpCodecConfigAptxHdC1E26btav_a2dp_codec_priority_t",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "f68e97f0e1413f452f13fa5ae675a3b903b72c8c67b37ce259db98df4acce642",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_APTX_HD_SET_CONFIG": {
+   "k": "sym",
+   "name": "_ZN21A2dpCodecConfigAptxHd14setCodecConfigEPKhbPh",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "56590c68dbaac304ae479c006b75c89ef8a208cb1655365ca6a353b0d42d82a6",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_APTX_HD_SET_PEER_CAPS": {
+   "k": "sym",
+   "name": "_ZN21A2dpCodecConfigAptxHd24setPeerCodecCapabilitiesEPKh",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "fcccd426f6645bfb56a52766214c1beef2b0081c0b1f77fa2c84a7ba607090ca",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_FREE_GOT": {
+   "k": "got",
+   "name": "free"
+  },
+  "define.AHALLE_ADDR_OPERATOR_NEW": {
+   "body": {
+    "bl": [
+     null
+    ],
+    "mask": "c900d7e751db2ba91ad280190b96f87eb2f8e630abc5c3506d309c8b641bca93",
+    "n": 8
+   },
+   "k": "callee",
+   "sites": [
+    {
+     "k": "sym",
+     "name": "_ZnwmRKSt9nothrow_t",
+     "off": 12,
+     "win": {
+      "bl": [
+       null,
+       "__cxa_begin_catch",
+       "__cxa_end_catch"
+      ],
+      "mask": "8b278123a7a4434e1e8da9d6d532b2ed679e708a3fa38fba728541e31eae9105",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt11logic_errorC1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE",
+     "off": 72,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "e231fca7284ac4cf607c36546aef48eeb36a9caf8668ca3df46bf63ed1d023a6",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt11logic_errorC1EPKc",
+     "off": 60,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "e231fca7284ac4cf607c36546aef48eeb36a9caf8668ca3df46bf63ed1d023a6",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt13runtime_errorC1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE",
+     "off": 72,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "e231fca7284ac4cf607c36546aef48eeb36a9caf8668ca3df46bf63ed1d023a6",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt13runtime_errorC1EPKc",
+     "off": 60,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "e231fca7284ac4cf607c36546aef48eeb36a9caf8668ca3df46bf63ed1d023a6",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEmc",
+     "off": 168,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "dab34b25da8d555494470ab3a2a7438b9f52ef582dd7eee2ef84c213ca6baab3",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEmc",
+     "off": 232,
+     "win": {
+      "bl": [
+       null,
+       "_ZdlPvm"
+      ],
+      "mask": "c7aa5814bf1cf0ef256738412fa299689a6fa12cce8cab549e2b59969dc4ea5e",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEmc",
+     "off": 228,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "86cf6e4037a050fc31a16171cb7ffc8bafeca9aee4f1e95a2f2cb1a411c9f567",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE21__grow_by_and_replaceEmmmmmmPKc",
+     "off": 164,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "712324eccb5d029bcb27c483c958ee9c35e974ae98113c0c57cbe5df19dfcd43",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmmc",
+     "off": 260,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "089f86d59e1f07daca014d17199426ed5ca20e73182da08996c85d51cc4677bc",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7replaceEmmmc",
+     "off": 308,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "a838cbc84ff70a4cdfcf305e26fb18a87a863962dbec3565f1cedf2b2d3a56d8",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEm",
+     "off": 108,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "65513db775233ee1b656a7e7fa6c6fba28839426fe6d91a69e2043a21bdc9b9f",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE21__grow_by_and_replaceEmmmmmmPKw",
+     "off": 184,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "0c5b5d2e5d4ae2281e619acf8c38376d2c6696dcbf7d90a6ecf99e05d7aa9d04",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE25__init_copy_ctor_externalEPKwm",
+     "off": 88,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "925b9e5b9a721d0afddfaf8d702dc8a7725d21420e48fec238dd95e0ac2bd572",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112basic_stringIwNS_11char_traitsIwEENS_9allocatorIwEEE9__grow_byEmmmmmm",
+     "off": 176,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "1fa04e25cbe3ae8d9d847831f5b1c56544fbb98d616bf16ad64d959a04cdd248",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_",
+     "off": 140,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "831186a3b97470da73197d4a94925b8b3bfc7161e650a584dc92ba3b19a08fec",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__19to_stringEi",
+     "off": 212,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "3de7b3c1e255aca06c56998753115ce631667f43040f0de5f529c4c06d760f45",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__19to_stringEl",
+     "off": 460,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "3de7b3c1e255aca06c56998753115ce631667f43040f0de5f529c4c06d760f45",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__19to_stringEj",
+     "off": 108,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "3de7b3c1e255aca06c56998753115ce631667f43040f0de5f529c4c06d760f45",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__19to_stringEm",
+     "off": 372,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "3de7b3c1e255aca06c56998753115ce631667f43040f0de5f529c4c06d760f45",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112_GLOBAL__N_130throw_from_string_out_of_rangeERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+     "off": 156,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "b30d42e868a96325d4061595cf7d0bfc902ece938b08bf3d7031d306d04e3903",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112_GLOBAL__N_129throw_from_string_invalid_argERKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+     "off": 156,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "b30d42e868a96325d4061595cf7d0bfc902ece938b08bf3d7031d306d04e3903",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__112__do_message7messageEi",
+     "off": 184,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "0d9c94de2022db0295792705cbd50583b21ea0aeae1429c92bff2893e5f3c96e",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__124__generic_error_category7messageEi",
+     "off": 36,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "0c2b435c875cdb8581981e07e86975d012e74f77351870ffe5972e6e291d0c1e",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__123__system_error_category7messageEi",
+     "off": 36,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "4a1b3d6b4b97c0f15951df029290d834d50c7154447dce9afde7385e7a1a5ce0",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__112system_errorC1ENS_10error_codeEPKc",
+     "off": 120,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "4047370c52da9c1d24783df5db8cfd3930c49681ecfcf232985928ae21fba448",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__123__future_error_category7messageEi",
+     "off": 72,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "e6f65b5e5ba527470a7f47210d1c23e245b754fb4239834d96c5b57038ab5a63",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__123__future_error_category7messageEi",
+     "off": 136,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "bc416ed423fa0382e5deebcd391b06b0783ede8cb4a14ea57bb2cabf94b4b5f7",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__123__future_error_category7messageEi",
+     "off": 208,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "bf903c40f29428562b1f0b0f8861ec9f4a5c92b84fa4a06a869fc46ac1ab903c",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__123__future_error_category7messageEi",
+     "off": 264,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "43c782dcffdfd5a8ca77b3903440c4fe2d1e9ad6caceb78fb80f7b8ec7f0610a",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__123__future_error_category7messageEi",
+     "off": 324,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "4ac4c239db5433ba6216fe1364dfe246f3cfd404e083c72769eb30b674603f99",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__17promiseIvEC1Ev",
+     "off": 24,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "9bd06e454c0f8321ccd07ad1be5975962358509a39b33296e173d796d6acf8a1",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__115__thread_structC1Ev",
+     "off": 24,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "03f278a05f1fa8711fc68daadc9a847b06c6c3512881b560818c06a4a76bdc44",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__119__iostream_category7messageEi",
+     "off": 48,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "9529947f6c689f0919cebe0d31ed9b1a0d63d9cea04969d789d9918374376bb5",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE8overflowEi",
+     "off": 284,
+     "win": {
+      "bl": [
+       null,
+       null
+      ],
+      "mask": "f278b2bd7876ae179fbd51cdd77a998098c3a7dfd602583d9f19657ee782e642",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__17collateIcE12do_transformEPKcS3_",
+     "off": 80,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "e3a213d092e728247f7a37c7fe1bc5e1727ddfddb561d4a625c0a78915f891fe",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__17collateIwE12do_transformEPKwS3_",
+     "off": 100,
+     "win": {
+      "bl": [
+       null
+      ],
+      "mask": "bc0a62c22c2ed6b88f1214abd37cb976959be3fd79bf6d9086286a1707ba50fa",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__19money_getIcNS_19istreambuf_iteratorIcNS_11char_traitsIcEEEEE8__do_getERS4_S4_bRKNS_6localeEjRjRbRKNS_5ctypeIcEERNS_10unique_ptrIcPFvPvEEERPcSM_",
+     "off": 2112,
+     "win": {
+      "bl": [
+       null,
+       null
+      ],
+      "mask": "1ed5f1ae8b0b103c735213a2e7b4a710db73cfe104088ad2a9f790067a050d17",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNSt3__19money_getIcNS_19istreambuf_iteratorIcNS_11char_traitsIcEEEEE8__do_getERS4_S4_bRKNS_6localeEjRjRbRKNS_5ctypeIcEERNS_10unique_ptrIcPFvPvEEERPcSM_",
+     "off": 3828,
+     "win": {
+      "bl": [
+       null,
+       null
+      ],
+      "mask": "e12464fcd7f2db3bcfbfda68f876958d72daa0e51212cbbe8dde0563b9d36b60",
+      "n": 6
+     }
+    },
+    {
+     "k": "sym",
+     "name": "_ZNKSt3__19money_getIcNS_19istreambuf_iteratorIcNS_11char_traitsIcEEEEE6do_getES4_S4_bRNS_8ios_baseERjRNS_12basic_stringIcS3_NS_9allocatorIcEEEE",
+     "off": 468,
+     "win": {
+      "bl": [
+       null,
+       null
+      ],
+      "mask": "dc5a8fac5a45ee684d5514a9f04d2f83a090b6c8a8fb56e423163bc017c77528",
+      "n": 6
+     }
+    }
+   ]
+  },
+  "define.AHALLE_ADDR_PEER_CACHE": {
+   "k": "data",
+   "refs": [
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7BtaAvCo22ReportSourceCodecStateEP11BtaAvCoPeer",
+      "off": 372,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "7b8db22b0c543737ab8fadfce9263f6d79ceed15b943bcb77cb597cba08d5caa",
+       "n": 6
+      }
+     },
+     "delta": 8
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z27bta_av_co_get_current_codecRK10RawAddress",
+      "off": 20,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "6b3f284b2b083f75789581f68050246a5b801c462aee887ea58ea855edd51893",
+       "n": 6
+      }
+     },
+     "delta": 8
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z28bta_av_co_is_supported_codec23btav_a2dp_codec_index_t",
+      "off": 36,
+      "win": {
+       "bl": [],
+       "mask": "5f91e8e5211b84fea04cfd0e2acb0baf45a12c4a4d4f15c2b4db69ec18d619a0",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z24bta_av_co_audio_disc_reshRK10RawAddresshhht",
+      "off": 212,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache17FindPeerAndUpdateEhRK10RawAddress"
+       ],
+       "mask": "5238de4970e0777851c37f1c38816497810f6f1ab1a1e94bba600c47ce1a22ed",
+       "n": 6
+      }
+     },
+     "delta": 12
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z25bta_av_co_audio_getconfighRK10RawAddressPhS2_hS2_S2_",
+      "off": 2704,
+      "win": {
+       "bl": [],
+       "mask": "4d73de753b2d9678de89615f95a36e594a80164edb67012e188ae2ccb044d240",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z25bta_av_co_audio_getconfighRK10RawAddressPhS2_hS2_S2_",
+      "off": 3600,
+      "win": {
+       "bl": [
+        "_Z19A2DP_SinkCodecIndexPKh"
+       ],
+       "mask": "9c77f5918cb393c3c4156769f7664b050992ec92e85b59d7492208605bb0e225",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z25bta_av_co_audio_getconfighRK10RawAddressPhS2_hS2_S2_",
+      "off": 4252,
+      "win": {
+       "bl": [],
+       "mask": "2131c93da4fbfb20284c49b58bcc8b05428987898c10d88f9d87cd8fbc8afdd3",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z25bta_av_co_audio_getconfighRK10RawAddressPhS2_hS2_S2_",
+      "off": 4584,
+      "win": {
+       "bl": [
+        "_Z21A2DP_SourceCodecIndexPKh"
+       ],
+       "mask": "8fdabc53ecd5d9657ef58a487c7d7cd8b40874bfc976705094c3f8dfc926f863",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z25bta_av_co_audio_setconfighRK10RawAddressPKhhhS3_hh",
+      "off": 584,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache17FindPeerAndUpdateEhRK10RawAddress"
+       ],
+       "mask": "78c8abdc9d1e2aadb08215a8cbd2999ed7079761678687a603c31f937f62ca45",
+       "n": 6
+      }
+     },
+     "delta": 12
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z25bta_av_co_audio_setconfighRK10RawAddressPKhhhS3_hh",
+      "off": 2024,
+      "win": {
+       "bl": [
+        "_Z21A2DP_SourceCodecIndexPKh"
+       ],
+       "mask": "507654c16bb6b8a859ddfc3181f851f221b22e159ed84ba650afe25818abf110",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z20bta_av_co_audio_openhRK10RawAddresst",
+      "off": 176,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache17FindPeerAndUpdateEhRK10RawAddress"
+       ],
+       "mask": "33e44c089b63e4baecbbf337708763cea82fad24e644d0a192dd2180300baf93",
+       "n": 6
+      }
+     },
+     "delta": 12
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z21bta_av_co_audio_closehRK10RawAddress",
+      "off": 168,
+      "win": {
+       "bl": [
+        "_ZNSt3__115recursive_mutex4lockEv"
+       ],
+       "mask": "7b3009817808be97f975b2c46067f65dac560a820ed815e996e63311df161a8f",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z21bta_av_co_audio_starthRK10RawAddressPKhPb",
+      "off": 176,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache17FindPeerAndUpdateEhRK10RawAddress"
+       ],
+       "mask": "20c2f01eef3fa3343add13c18fd915562e724f34124485b04f57db1900f3cc4a",
+       "n": 6
+      }
+     },
+     "delta": 12
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z26bta_av_co_audio_update_mtuhRK10RawAddresst",
+      "off": 176,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache17FindPeerAndUpdateEhRK10RawAddress"
+       ],
+       "mask": "3c6c5f4821fb5d848be5c1125b4e0ff79a4f7b6fd9e0b95d7b16d6ec5d031256",
+       "n": 6
+      }
+     },
+     "delta": 12
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z24bta_av_co_get_scmst_infoRK10RawAddress",
+      "off": 40,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "8a0ac8d901d0b6f096ece7a22fb0558228d606b0cf50875e3a35fb9960176197",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z37bta_av_co_report_codec_config_changedRK10RawAddress",
+      "off": 44,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "aaa4e428b91e34af68141d9748ab0efb93c168c4c2d8020fdc1f3c976bc43eb4",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z26bta_av_co_get_codec_configRK10RawAddress",
+      "off": 40,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "00563ca690b9d0b412aedc2e38d1a2dac115762c01480687351c34eb626f0151",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z27bta_av_co_get_peer_codec_idRK10RawAddress",
+      "off": 40,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "13bb90bb70df440ab81e9d4f8afaf8784616216d38fb75f86e587288d40f98c4",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z29bta_av_co_set_dual_play_codecv",
+      "off": 144,
+      "win": {
+       "bl": [],
+       "mask": "6a81ea731004a91de8890f0b8cbc48f861b6ca54a72435507441d2960a6af310",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z35bta_av_co_get_peer_supported_codecsRK10RawAddress",
+      "off": 40,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "ab0116d11037b808a35afd604c9b249e05662b159e5ff448f9c43f084d7c93d9",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z26bta_av_co_get_sep_info_idxRK10RawAddress",
+      "off": 56,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "224c0c8ff49b30fc0b18ea2e28ec1ee8f14472a6ef5882b4eea15953323396b6",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z28bta_av_co_set_codec_priorityRK10RawAddressii",
+      "off": 52,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "7b55e17e9555cf307f84d47f175b0cd57fc5400dddd6235a1776d8954d046485",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z40bta_av_co_set_codec_priority_peer_updatehRK10RawAddressii",
+      "off": 36,
+      "win": {
+       "bl": [],
+       "mask": "7b53b7effd5e8828413d6ca1959501041a06508c19682b96886aa57a850dbef8",
+       "n": 6
+      }
+     },
+     "delta": 28
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z26bta_av_co_is_setconfiguredRK10RawAddress",
+      "off": 40,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "468af91aa71ac90c9dfdbad1424a639b60603ba9c3687b84175bdab966d309e5",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_Z31bta_av_co_clear_connection_infoRK10RawAddress",
+      "off": 40,
+      "win": {
+       "bl": [
+        "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress"
+       ],
+       "mask": "3c0d760bb11b4f92a3980a6bdf561bef0355a6cd3b70c6d4c080b4ebb33e3e9f",
+       "n": 6
+      }
+     },
+     "delta": 4
+    }
+   ]
+  },
+  "define.AHALLE_ADDR_PEER_FIND": {
+   "k": "sym",
+   "name": "_ZN16BtaAvCoPeerCache8FindPeerERK10RawAddress",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "56cb1698ab23855c628429db0fd40a42407eefcc9ad3c04433145c4027474a52",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_PROPERTY_GET": {
+   "k": "sym",
+   "name": "_Z16osi_property_getPKcPcS0_",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "067d0ed314d2527657facf4f3f15568c2d4062c2981085e13e9aaae1e3ab5b6f",
+    "n": 8
+   }
+  },
+  "define.AHALLE_ADDR_UI_META": {
+   "k": "data",
+   "refs": [
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7androidL10initNativeEP7_JNIEnvP8_jobjectiP13_jobjectArrayS5_",
+      "off": 364,
+      "win": {
+       "bl": [],
+       "mask": "93561fb78e88f9dc86e0310f7f9862257204e7745a0eeb84869eebb222a3ddbf",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7androidL28getSupportedCodecTypesNativeEP7_JNIEnv",
+      "off": 84,
+      "win": {
+       "bl": [],
+       "mask": "2929577b6bde389ec16f3c80478f317ea7f2fcc7dff46eded5771d0c73ace9d7",
+       "n": 6
+      }
+     },
+     "delta": 8
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7androidL28getSupportedCodecTypesNativeEP7_JNIEnv",
+      "off": 132,
+      "win": {
+       "bl": [],
+       "mask": "a5fe9a74f877441d53071bfaddf414235c1e7ea1c5e8818abe9be0b90395f8da",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7androidL21newBluetoothCodecTypeERNS_11CallbackEnvE23btav_a2dp_codec_index_t",
+      "off": 252,
+      "win": {
+       "bl": [],
+       "mask": "b3b4c6d58a5ffc143a67641e1a51d2cc1104e3d7f416d1775ee660c07f4cd225",
+       "n": 6
+      }
+     },
+     "delta": 4
+    }
+   ]
+  },
+  "define.AHALLE_ADDR_UI_VECTOR": {
+   "k": "data",
+   "refs": [
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7androidL10initNativeEP7_JNIEnvP8_jobjectiP13_jobjectArrayS5_",
+      "off": 416,
+      "win": {
+       "bl": [],
+       "mask": "73bbf49bb916790b90cee97a7b5a96843e0bb8eb0476f0db95a91a479f8694e4",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7androidL28getSupportedCodecTypesNativeEP7_JNIEnv",
+      "off": 44,
+      "win": {
+       "bl": [],
+       "mask": "de6e40ad5ef9568fc6ee988de0c95eb193892f46f71953866839dccec564c8aa",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_ZN7androidL21newBluetoothCodecTypeERNS_11CallbackEnvE23btav_a2dp_codec_index_t",
+      "off": 36,
+      "win": {
+       "bl": [],
+       "mask": "4ff3afa792d6a16cdcd8ba5c282519c520353cfda503d6406564e1c4cdc5e684",
+       "n": 6
+      }
+     },
+     "delta": 4
+    },
+    {
+     "at": {
+      "k": "sym",
+      "name": "_GLOBAL__sub_I_com_android_bluetooth_a2dp.cpp",
+      "off": 40,
+      "win": {
+       "bl": [
+        null
+       ],
+       "mask": "72b4550dc10d2af056c163ea7182b7a65ee3f1e11ce44bb29f96d37cee8ff1e1",
+       "n": 6
+      }
+     },
+     "delta": 4
+    }
+   ]
+  },
+  "dispatch.hal.bne": {
+   "off": 660,
+   "win": {
+    "bl": [],
+    "mask": "606bc13cd973abf67f44114f97e8653a399e0aa48c0746ae5896a15983e9fd36",
+    "n": 2
+   }
+  },
+  "dispatch.hal.match": {
+   "off": 28,
+   "win": {
+    "bl": [],
+    "mask": "b882c6147eba95ae496db073472a67402853609813ec204be23053cd7e5cdc9b",
+    "n": 2
+   }
+  },
+  "dispatch.hal.region": {
+   "at": {
+    "k": "sym",
+    "name": "_ZN9bluetooth5audio8seh_aidl4a2dp11setup_codecERKNS0_4a2dp24ahal_codec_configurationE",
+    "off": 152,
+    "win": {
+     "bl": [],
+     "mask": "e323401ab518db409f71b9f0ef7d6f746bd603bf5eb76c08003ef851e44cc72b",
+     "n": 8
+    }
+   },
+   "k": "region",
+   "win": {
+    "bl": [
+     "_ZN9bluetooth5audio8seh_aidl4a2dp5codec19A2dpAptxToHalConfigEPN4aidl6vendor7samsung8hardware9bluetooth5audio21SehCodecConfigurationEP15A2dpCodecConfig",
+     "_ZN9bluetooth12log_internal4vlogENS0_5LevelEPKcNS0_15source_locationENSt3__117basic_string_viewIcNS5_11char_traitsIcEEEENS5_17basic_format_argsINS5_20basic_format_contextINS5_20back_insert_iteratorINS5_8__format15__output_bufferIcEEEEcEEEE",
+     "_ZN9bluetooth12log_internal4vlogENS0_5LevelEPKcNS0_15source_locationENSt3__117basic_string_viewIcNS5_11char_traitsIcEEEENS5_17basic_format_argsINS5_20basic_format_contextINS5_20back_insert_iteratorINS5_8__format15__output_bufferIcEEEEcEEEE",
+     "_ZN9bluetooth12log_internal4vlogENS0_5LevelEPKcNS0_15source_locationENSt3__117basic_string_viewIcNS5_11char_traitsIcEEEENS5_17basic_format_argsINS5_20basic_format_contextINS5_20back_insert_iteratorINS5_8__format15__output_bufferIcEEEEcEEEE",
+     "_ZN9bluetooth5audio8seh_aidl4a2dp5codec18A2dpSscToHalConfigEPN4aidl6vendor7samsung8hardware9bluetooth5audio21SehCodecConfigurationEP15A2dpCodecConfig",
+     "_ZN15A2dpCodecConfig22getCodecSpecificConfigEP16tBT_A2DP_OFFLOAD",
+     "_ZN9bluetooth12log_internal4vlogENS0_5LevelEPKcNS0_15source_locationENSt3__117basic_string_viewIcNS5_11char_traitsIcEEEENS5_17basic_format_argsINS5_20basic_format_contextINS5_20back_insert_iteratorINS5_8__format15__output_bufferIcEEEEcEEEE",
+     "_Z27bta_av_co_get_current_codecRK10RawAddress",
+     "_ZN9bluetooth5audio8seh_aidl4a2dp5codec21SscBitrateByBusyLevelEjtb",
+     "_ZN9bluetooth5audio8seh_aidl4a2dp5codec18A2dpAacToHalConfigEPN4aidl6vendor7samsung8hardware9bluetooth5audio21SehCodecConfigurationEP15A2dpCodecConfig",
+     "_ZN9bluetooth5audio8seh_aidl4a2dp5codec18A2dpSbcToHalConfigEPN4aidl6vendor7samsung8hardware9bluetooth5audio21SehCodecConfigurationEP15A2dpCodecConfig",
+     "_ZN9bluetooth5audio8seh_aidl4a2dp5codec21SbcBitrateByBusyLevelEPN4aidl6vendor7samsung8hardware9bluetooth5audio21SehCodecConfigurationEt"
+    ],
+    "mask": "17028919d769d47573533b8d8c215a5436f74f83becd27f1c1aabcb3d353ec84",
+    "n": 166
+   }
+  },
+  "dispatch.hal.resume": {
+   "off": 4,
+   "win": {
+    "bl": [],
+    "mask": "bdec94fe26ebeffb7626de28322e41ff01fc865601fa88ab2e4a704260eed79b",
+    "n": 2
+   }
+  },
+  "dispatch.hal.target": {
+   "off": 28,
+   "win": {
+    "bl": [],
+    "mask": "b882c6147eba95ae496db073472a67402853609813ec204be23053cd7e5cdc9b",
+    "n": 2
+   }
+  },
+  "dispatch.offload.bne": {
+   "off": 28,
+   "win": {
+    "bl": [],
+    "mask": "2ade564f6aaf1405f803e5b8adb9bf3d6bc40d130821b895d10be23ebeeb2a96",
+    "n": 2
+   }
+  },
+  "dispatch.offload.match": {
+   "off": 60,
+   "win": {
+    "bl": [],
+    "mask": "46c140210a2996108f64a4848eabdb873c799bd35be9e0780e53b4f1782e8752",
+    "n": 2
+   }
+  },
+  "dispatch.offload.region": {
+   "at": {
+    "k": "sym",
+    "name": "_Z18bta_av_offload_reqP11tBTA_AV_SCBP12tBTA_AV_DATA",
+    "off": 532,
+    "win": {
+     "bl": [],
+     "mask": "90c40dec73c9dc15773d0cc940e8d3ba7f76a23d5f2e6c2e2d44cf683390b956",
+     "n": 8
+    }
+   },
+   "k": "region",
+   "win": {
+    "bl": [
+     "_ZN7BtaAvCo34GetSourceEncoderEffectiveFrameSizeERK10RawAddress",
+     "_ZN9bluetooth12log_internal4vlogENS0_5LevelEPKcNS0_15source_locationENSt3__117basic_string_viewIcNS5_11char_traitsIcEEEENS5_17basic_format_argsINS5_20basic_format_contextINS5_20back_insert_iteratorINS5_8__format15__output_bufferIcEEEEcEEEE"
+    ],
+    "mask": "0b20a627c6513f5d59484cc8fbd9a87a67e9c361849ede7d01942d46d6000f2c",
+    "n": 72
+   }
+  },
+  "dispatch.offload.resume": {
+   "off": 4,
+   "win": {
+    "bl": [],
+    "mask": "18aefcdc121a4f0dd2706a01a3c8802e619ba596b8ef371084531377056d38ec",
+    "n": 2
+   }
+  },
+  "dispatch.offload.target": {
+   "off": 264,
+   "win": {
+    "bl": [],
+    "mask": "4374daf8f14b8e0304339658d32c6c136498eac47cb2950d4ac301bc1efafb7f",
+    "n": 2
+   }
+  },
+  "hal.validate": {
+   "k": "sym",
+   "name": "_ZN4aidl6vendor7samsung8hardware9bluetooth5audio20BluetoothAudioCodecs32IsOffloadCodecConfigurationValidERKNS4_14SehSessionTypeERKNS4_21SehCodecConfigurationE",
+   "off": 0,
+   "win": {
+    "alt": [
+     {
+      "bl": [],
+      "mask": "e5cab67d9251af4a243faa2477146b50db77ef7f32125ec0264d339393957d56",
+      "n": 8
+     }
+    ],
+    "bl": [],
+    "mask": "43d3fe2e512e46d823347b7f7a6a21d2bd9a2c658ad877c9dbff1e3fd966669e",
+    "n": 8
+   }
+  },
+  "hd_slot": {
+   "k": "sym",
+   "name": "_ZN10A2dpCodecs18isSupportedCodecSsE23btav_a2dp_codec_index_t",
+   "off": 60,
+   "win": {
+    "bl": [],
+    "mask": "08d187565c3879273f1e904cf80f26672b29c98264807429562b7a840ff52af9",
+    "n": 4
+   }
+  },
+  "malloc_got": {
+   "k": "got",
+   "name": "malloc"
+  },
+  "native.bld_cfg": {
+   "k": "sym",
+   "name": "_ZL16avdt_msg_bld_cfgPPhP14AvdtpSepConfig",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "f556cb87c14b4092efd2e0f99c46dd9bced4493a950ca1a75726c5e844489914",
+    "n": 8
+   }
+  },
+  "native.callback": {
+   "k": "sym",
+   "name": "_ZN7androidL28bta2dp_audio_config_callbackERK10RawAddress24btav_a2dp_codec_config_tNSt3__16vectorIS3_NS4_9allocatorIS3_EEEES8_tt",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.enabled": {
+   "k": "sym",
+   "name": "_ZN9bluetooth5audio8seh_aidl4a2dp5codec24IsCodecOffloadingEnabledERKN4aidl6vendor7samsung8hardware9bluetooth5audio21SehCodecConfigurationE",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "d41c967eaea24840782bc464e9877cfb60745b7a4e08836e98aa9899f7407029",
+    "n": 8
+   }
+  },
+  "native.equal": {
+   "k": "sym",
+   "name": "_Z16A2DP_CodecEqualsPKhS0_",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "610d25216c102f5c1a388dfb1378df840c12e60c7dc8f76806ead601cfd237c2",
+    "n": 8
+   }
+  },
+  "native.factory": {
+   "k": "sym",
+   "name": "_ZN15A2dpCodecConfig11createCodecE23btav_a2dp_codec_index_t26btav_a2dp_codec_priority_t",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "02b7ae87d8b71cd0e0fc3ae089a861337eed016ef8cda5a5cde9a94ab319b049",
+    "n": 8
+   }
+  },
+  "native.hd_equal": {
+   "k": "sym",
+   "name": "_Z28A2DP_VendorCodecEqualsAptxHdPKhS0_",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "503ec0d21e7e5e9e95a05fa9bf5cff6f1dd71e8d5126b3df77a5ef4b9a62e1ba",
+    "n": 8
+   }
+  },
+  "native.hd_type_eq": {
+   "k": "sym",
+   "name": "_Z32A2DP_VendorCodecTypeEqualsAptxHdPKhS0_",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "503ec0d21e7e5e9e95a05fa9bf5cff6f1dd71e8d5126b3df77a5ef4b9a62e1ba",
+    "n": 8
+   }
+  },
+  "native.init_codec": {
+   "k": "sym",
+   "name": "_Z20A2DP_InitCodecConfig23btav_a2dp_codec_index_tP14AvdtpSepConfig",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "217891c00d5b6eab5e55e5ef30734d2339c7bc15ed0f69ee0c86973233b0b7ce",
+    "n": 8
+   }
+  },
+  "native.ll_msg_send": {
+   "k": "sym",
+   "name": "_Z13avdt_msg_sendP8AvdtpCcbP6BT_HDR",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.ll_selectable": {
+   "k": "sym",
+   "name": "_ZN7BtaAvCo31UpdateAllSelectableSourceCodecsEP11BtaAvCoPeer",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.ll_sep_index": {
+   "k": "sym",
+   "name": "_Z26bta_av_co_get_sep_info_idxRK10RawAddress",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.new_type": {
+   "k": "sym",
+   "name": "_ZN7androidL21newBluetoothCodecTypeERNS_11CallbackEnvE23btav_a2dp_codec_index_t",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "899ec66ec987ba12b87e177504c4f854910e978979fe3b6ff03783a7dcdac160",
+    "n": 8
+   }
+  },
+  "native.prepare": {
+   "k": "sym",
+   "name": "_ZN7androidL23prepareCodecPreferencesEP7_JNIEnvP8_jobjectP13_jobjectArray",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.provider_index": {
+   "k": "sym",
+   "name": "_ZN9bluetooth5audio4a2dp8provider18source_codec_indexEPKh",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "46e289fab85bdd5560651aa5828274c71dd30de713063fe475dfc9f69c18c679",
+    "n": 8
+   }
+  },
+  "native.prs_cfg": {
+   "k": "sym",
+   "name": "_ZL16avdt_msg_prs_cfgP14AvdtpSepConfigPhtS1_h",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.source_index": {
+   "k": "sym",
+   "name": "_Z21A2DP_SourceCodecIndexPKh",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "e762651ca71cde5e051bb3527cafdb220480cfad98e2a64ffa7295c7baac0c41",
+    "n": 8
+   }
+  },
+  "native.specific": {
+   "k": "sym",
+   "name": "_ZN15A2dpCodecConfig22getCodecSpecificConfigEP16tBT_A2DP_OFFLOAD",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "55ff06e4c6da0bd435c3a4df88e0079f773bce0477e2c471d754beb885f39e6b",
+    "n": 8
+   }
+  },
+  "native.supported": {
+   "k": "sym",
+   "name": "_ZN7androidL28getSupportedCodecTypesNativeEP7_JNIEnv",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.supported_ss": {
+   "k": "sym",
+   "name": "_ZN10A2dpCodecs18isSupportedCodecSsE23btav_a2dp_codec_index_t",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "4795d76c1ea097dcdb4bcfa494a6c9d0b788bda470ed379932da36ced06de2fa",
+    "n": 8
+   }
+  },
+  "native.to_hal": {
+   "k": "sym",
+   "name": "_ZN9bluetooth5audio8seh_aidl4a2dp5codec19A2dpAptxToHalConfigEPN4aidl6vendor7samsung8hardware9bluetooth5audio21SehCodecConfigurationEP15A2dpCodecConfig",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "fcccd426f6645bfb56a52766214c1beef2b0081c0b1f77fa2c84a7ba607090ca",
+    "n": 8
+   }
+  },
+  "native.type_eq": {
+   "k": "sym",
+   "name": "_Z20A2DP_CodecTypeEqualsPKhS0_",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "5f126236bce58d078f11245606f29b0be914d3ad51b93464b617e010083c7818",
+    "n": 8
+   }
+  },
+  "native.user": {
+   "k": "sym",
+   "name": "_ZN15A2dpCodecConfig18setCodecUserConfigERK24btav_a2dp_codec_config_tS2_PK30tA2DP_ENCODER_INIT_PEER_PARAMSPKhbPhPbS9_S9_",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "9bf7c4adb94a97fafa61da68416ad18d93d9d39444dc9b5430287f6a841d81b1",
+    "n": 8
+   }
+  },
+  "native.vendor": {
+   "k": "sym",
+   "name": "_Z25BTM_VendorSpecificCommandthPhPFvP13tBTM_VSC_CMPLE",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "5955e226c530279349231c6bf2909755e1c4f48a10afa69de9a1fc56b374b1e6",
+    "n": 8
+   }
+  },
+  "native.vendor_source_index": {
+   "k": "sym",
+   "name": "_Z27A2DP_VendorSourceCodecIndexPKh",
+   "off": 0,
+   "win": {
+    "bl": [
+     "_Z26A2DP_VendorCodecGetCodecIdPKh"
+    ],
+    "mask": "3479403e07f6a7f360a57e341d4c14ffa1f4edb848333a67c6d596350d530477",
+    "n": 8
+   }
+  },
+  "native.vendor_type_eq": {
+   "k": "sym",
+   "name": "_Z26A2DP_VendorCodecTypeEqualsPKhS0_",
+   "off": 0,
+   "win": {
+    "bl": [],
+    "mask": "1c46fa5c27e50a094af26cf73694f015f814a7253c83294e655aeb8f034863c2",
+    "n": 8
+   }
+  },
+  "slot9_cmp": {
+   "k": "sym",
+   "name": "_ZN10A2dpCodecs4initEb",
+   "off": 372,
+   "win": {
+    "bl": [],
+    "mask": "50e6b7e0b69d6a8904bf966a58b33cec430258af6ff55ff86b3afcbf951330c6",
+    "n": 4
+   }
+  }
+ },
+ "meta": {
+  "aosp": false,
+  "hal_type": 9,
+  "ll": true,
+  "table": [
+   {
+    "default": 15082880,
+    "name": "AHALLE_ADDR_OPERATOR_NEW"
+   },
+   {
+    "default": 9908056,
+    "name": "AHALLE_ADDR_APTX_CTOR"
+   },
+   {
+    "default": 9925056,
+    "name": "AHALLE_ADDR_APTX_HD_CTOR"
+   },
+   {
+    "default": 9925264,
+    "name": "AHALLE_ADDR_APTX_HD_SET_CONFIG"
+   },
+   {
+    "default": 9926580,
+    "name": "AHALLE_ADDR_APTX_HD_SET_PEER_CAPS"
+   },
+   {
+    "default": 14634628,
+    "name": "AHALLE_ADDR_PROPERTY_GET"
+   },
+   {
+    "default": 6638952,
+    "name": "AHALLE_ADDR_PEER_FIND"
+   },
+   {
+    "default": 15811432,
+    "name": "AHALLE_ADDR_PEER_CACHE"
+   },
+   {
+    "default": 14608476,
+    "name": "AHALLE_ADDR_ALARM_NEW"
+   },
+   {
+    "default": 14611500,
+    "name": "AHALLE_ADDR_ALARM_SET"
+   },
+   {
+    "default": 15361384,
+    "name": "AHALLE_ADDR_FREE_GOT"
+   },
+   {
+    "default": 15394960,
+    "name": "AHALLE_ADDR_UI_META"
+   },
+   {
+    "default": 15394496,
+    "name": "AHALLE_ADDR_UI_VECTOR"
+   },
+   {
+    "default": 0,
+    "name": "AHALLE_ADDR_BTA_AV_CO"
+   },
+   {
+    "default": 0,
+    "name": "AHALLE_ADDR_ACTIVE_PEER_CODEC"
+   }
+  ]
+ },
+ "ref_sha256": {
+  "hal": "eb590dcaac2574739d300aa951911c5bf9a73515e19c58969aad2ce880760f95",
+  "jni": "27b12f3c45b3a47cc85bb792dda374ada9e5c72c31b9218f245b4bef6742412e"
+ },
+ "reference": "seh",
+ "schema": 1
+}

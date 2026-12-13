@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-2.0-only
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'io.github.eomukp.ahalle'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.eomukp.ahalle'
+        minSdk 29
+        targetSdk 35
+        versionCode 21
+        versionName '1.0.0'
+        resourceConfigurations += ['en']
+    }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = ['src']
+        res.srcDirs = ['res']
+    }
+    buildTypes.release { minifyEnabled false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    packaging.resources.excludes += ['META-INF/DEPENDENCIES']
+}
+buildDir = file('../../build/settings-app-gradle')

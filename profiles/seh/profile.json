@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "seh",
+  "implementation": "Samsung HD internal proxy / public Adaptive 7 / R2.2",
+  "targets": [
+    {
+      "path": "/apex/com.android.bt/lib64/libbluetooth_jni.so",
+      "sha256": "27b12f3c45b3a47cc85bb792dda374ada9e5c72c31b9218f245b4bef6742412e",
+      "local_file": "libbluetooth_jni.so",
+      "role": "patch"
+    },
+    {
+      "path": "/vendor/lib64/libsehbluetooth_audio_session_aidl.so",
+      "sha256": "eb590dcaac2574739d300aa951911c5bf9a73515e19c58969aad2ce880760f95",
+      "local_file": "libsehbluetooth_audio_session_aidl.so",
+      "role": "patch"
+    },
+    {
+      "path": "/vendor/lib64/btaudio_offload_if.so",
+      "sha256": "1cb1e93a0278b6d1cd1fd84f1c97ccfe28a7b19e10837d55cc92bae5fea213da",
+      "local_file": "btaudio_offload_if.so",
+      "role": "dependency"
+    },
+    {
+      "path": "/apex/com.android.bt/app/Bluetooth@CP2A.260605.016/Bluetooth.apk",
+      "sha256": "8d2b001a752f7e9645edb6d8707cf0f5c0cfb7f98ae80f6001ff8c63b68781b9",
+      "local_file": "Bluetooth.apk",
+      "role": "dependency"
+    },
+    {
+      "path": "/apex/com.android.bt/javalib/framework-bluetooth.jar",
+      "sha256": "4abab23a398052c624cb888cb90c2935a0635ffebdaee87a835146e09b49fa96",
+      "local_file": "framework-bluetooth.jar",
+      "role": "dependency"
+    }
+  ],
+  "required_proofs": [
+    "elf-load",
+    "native-negotiation",
+    "hal-config-validation",
+    "downstream-parser",
+    "hci-adaptive-selected"
+  ],
+  "live_activation_ready": false,
+  "driver": "samsung-core",
+  "runtime_profile": "seh",
+  "payloads": {
+    "native": "patched-libbluetooth_jni.so",
+    "hal": "patched-libsehbluetooth_audio_session_aidl.so",
+    "apk": "patched-Bluetooth.apk",
+    "properties": "runtime.prop"
+  },
+  "device": {
+    "vendor": "Samsung",
+    "name": "Galaxy Z Fold7",
+    "model": "SM-F966N",
+    "incremental": "F966NKSUECZK5",
+    "build_id": "CP2A.260605.016"
+  }
+}

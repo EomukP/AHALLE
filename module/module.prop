@@ -1,0 +1,6 @@
+id=ahalle
+name=AHALLE
+version=1.0.0
+versionCode=21
+author=EomukP, based on Shizuka by EmilyTsum
+description=aptX HD Adaptive LL Lossless Enabler - Android-owned Bluetooth preferences with a verified device backend (device name is filled in when packaged).

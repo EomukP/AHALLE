@@ -1,0 +1,431 @@
+{
+ "files": [
+  {
+   "after_sha256": "dc0b29fd6cf50ac0ab0a6b8ba1a1cb6d25d5a838e83182e092e0fdf69ec1157e",
+   "before_sha256": "f12e4c88f4ba6f4b587c20782b36a41f58b04b127a337d3c26984790fca777de",
+   "edits": [
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 9,
+       "sha": "9429a6395928ca3673708d9ec04a72e1df71a90123744b338e587520461d32cb"
+      },
+      {
+       "back": 8,
+       "n": 17,
+       "sha": "fc336ccec88bd1ad353e08f80136ed126a92e240d01042e1e574d4fabc0aad93"
+      },
+      {
+       "back": 16,
+       "n": 33,
+       "sha": "a24ce48fce771c9a3eae630bbbf51f6aab7a353c4538ce289c845e6716b3516c"
+      },
+      {
+       "back": 32,
+       "n": 52,
+       "sha": "342e64b2bad4aa3e4a53ff99100a184662a3fa3b9c32760f9050dab0daedebef"
+      },
+      {
+       "back": 34,
+       "n": 54,
+       "sha": "cf546a146bfa3561e38868ebcaa26722f870f4c14d494eaf3670895b0a1507a4"
+      }
+     ],
+     "delete": 1,
+     "insert": "    const/4 v1, 0x1\n",
+     "line": 34
+    }
+   ],
+   "path": "smali/com/android/bluetooth/Utils$DualModeAudioSetting.smali"
+  },
+  {
+   "after_sha256": "1c0115a351349da8cb01c60aa7fef4e71faff9635d48793749b52db3c613fe19",
+   "before_sha256": "8f05bd03814c6ae9cef2cf73e42dcba5b0e799f48202a5f978120836472dd377",
+   "edits": [
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "1702876f366b765239d39aa4753c84b6d9cde383cddbb8b75c0e334356079be3"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "365937ff7cc7cd55d9c4a359ec408e43d11ad953125497b00cd18cdbcc0ac8ff"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "c41ee866492fb0865a87e7e6d53475d2d482b894d1a662c76eeaeace5397854c"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "2b9c16d4d8ac08edfd7826628694500f6f49cec8efecb51aee147e4acfa8616c"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "d2d1aa53b364fa8e1e906268b77dd7d09e2d17ccd4083b2356f715afbc28b4a8"
+      }
+     ],
+     "delete": 0,
+     "insert": "    return-void\n.end method\n\n.method private ahalleCompletePreferredRequest(Landroid/os/Bundle;)V\n    .locals 5\n\n    if-eqz p1, :cond_2\n\n    iget-object v0, p0, Lcom/android/bluetooth/btservice/AdapterService;->mCsipGroupsPendingAudioProfileChanges:Ljava/util/Map;\n\n    monitor-enter v0\n\n    :try_start_0\n    invoke-interface {v0}, Ljava/util/Map;->values()Ljava/util/Collection;\n\n    move-result-object v1\n\n    invoke-interface {v1}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;\n\n    move-result-object v1\n\n    :cond_0\n    :goto_0\n    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z\n\n    move-result v2\n\n    if-eqz v2, :cond_1\n\n    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;\n\n    move-result-object v2\n\n    check-cast v2, Lcom/android/bluetooth/btservice/AdapterService$PendingAudioProfilePreferenceRequest;\n\n    iget-object v3, v2, Lcom/android/bluetooth/btservice/AdapterService$PendingAudioProfilePreferenceRequest;->preferences:Landroid/os/Bundle;\n\n    if-ne v3, p1, :cond_0\n\n    invoke-interface {v1}, Ljava/util/Iterator;->remove()V\n\n    goto :goto_0\n\n    :cond_1\n    monitor-exit v0\n    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    goto :goto_1\n\n    :catchall_0\n    move-exception v4\n\n    monitor-exit v0\n\n    throw v4\n\n    :cond_2\n    :goto_1\n",
+     "line": 4253
+    },
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "0a6ad86e46d5b3962539e2ed5377ccec37d5bc1d9dde116a438e5e1e562d4a66"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "974788b7160405b1d069905e1458db81123ff65e0fbe43a92da361ed711a13c6"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "77db3a36f32b18325d2fb69775974bae075ea6ac5de38dd526987e20b65b53cd"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "2f67c68f14fc8d367b024ca3c8ea6c5f38866b7df3e2db23218bf7288172b839"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "e0e7c154f26c1aad9c2f52100f96c0f7d6c296aaaa9db6a55afdc9149220cdea"
+      }
+     ],
+     "delete": 0,
+     "insert": ".method private ahalleRequiresClassicAudioProfile(Landroid/bluetooth/BluetoothDevice;I)Z\n    .locals 1\n\n    invoke-virtual {p0, p1, p2}, Lcom/android/bluetooth/btservice/AdapterService;->isProfileSupported(Landroid/bluetooth/BluetoothDevice;I)Z\n\n    move-result v0\n\n    if-eqz v0, :ahalle_classic_required_done\n\n    invoke-virtual {p0, p1, p2}, Lcom/android/bluetooth/btservice/AdapterService;->getProfileConnectionPolicy(Landroid/bluetooth/BluetoothDevice;I)I\n\n    move-result v0\n\n    if-eqz v0, :ahalle_classic_required_done\n\n    const/4 v0, 0x1\n\n    :ahalle_classic_required_done\n    return v0\n.end method\n\n",
+     "line": 18171
+    },
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 9,
+       "sha": "88fb43b970d3080ac97db284c38bb363826cac8dc547e047dc9604960af279e7"
+      },
+      {
+       "back": 8,
+       "n": 17,
+       "sha": "584d2e3682ef34f0fc6ea82429266e2424d51cbc3b40e947b5ad6c676973f909"
+      },
+      {
+       "back": 16,
+       "n": 33,
+       "sha": "03d6821aadc223f17d57a6426ce437a40f9fb2910d7d3628528339b0a9c822ea"
+      },
+      {
+       "back": 32,
+       "n": 65,
+       "sha": "c2cb53e2409fc6c91cc82d905c2af658d0f4d1d7b3ce60d67966a67cd198cf99"
+      },
+      {
+       "back": 64,
+       "n": 129,
+       "sha": "e2e0f5ca6ded70a3ab4ba2b6a9347ff7f384402e225bd941b5be7d7df6fd3a4b"
+      }
+     ],
+     "delete": 1,
+     "insert": "    invoke-direct {p0, p1, v1}, Lcom/android/bluetooth/btservice/AdapterService;->ahalleRequiresClassicAudioProfile(Landroid/bluetooth/BluetoothDevice;I)Z\n",
+     "line": 18194
+    },
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 9,
+       "sha": "675d244314d05361bf97074f7b283d035aff916c5cba174503e8d8535023f1be"
+      },
+      {
+       "back": 8,
+       "n": 17,
+       "sha": "edcfbc657f8b9e869a5b390758872e324774ca633316c80f77b06920b0cebc00"
+      },
+      {
+       "back": 16,
+       "n": 33,
+       "sha": "de27097043a2859f3affc2bbe2de76ab31f4159e0a0745ac94c8c62fdbb58737"
+      },
+      {
+       "back": 32,
+       "n": 65,
+       "sha": "5360532ab2310575c0f4306b518d18fbbeed31e7ff0f71269e04214e588920da"
+      },
+      {
+       "back": 64,
+       "n": 129,
+       "sha": "68a73e803e0b5367cb1d57bd567b7b3a423667054daada5aba736bccf54b4512"
+      }
+     ],
+     "delete": 1,
+     "insert": "    invoke-direct {p0, p1, v4}, Lcom/android/bluetooth/btservice/AdapterService;->ahalleRequiresClassicAudioProfile(Landroid/bluetooth/BluetoothDevice;I)Z\n",
+     "line": 18201
+    },
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "8412524ec8a1cc41c58ab4a2561774d2eeb3e8c7b73c4a45328830d919d7e700"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "5f5996304ef3533a87e204f5e085c2401301bffc69c7fff706e8dcbb6b6d10f3"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "2522b71855ce3fd6ca920a14609bed32b384f15823797002a54b8b38c0d2f3a9"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "83c44ac2edaee61d5cba2e842fd03191752804fef22bf31a070a1c28d769f507"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "bb786c7a16c410561eee2d8d0796176bc20d07c9555cac888270417ecc0aa2c7"
+      }
+     ],
+     "delete": 0,
+     "insert": "    invoke-direct {p0, p2}, Lcom/android/bluetooth/btservice/AdapterService;->ahalleCompletePreferredRequest(Landroid/os/Bundle;)V\n\n",
+     "line": 24907
+    }
+   ],
+   "path": "smali/com/android/bluetooth/btservice/AdapterService.smali"
+  },
+  {
+   "after_sha256": "22f6e98d7c48c4c81da5dcc863126b6f0214d06a19b553d57e8a4104cabaac86",
+   "before_sha256": "dba4429abc151a90898a071939c552eb1eed9ea4c6a772551f84e21697f6af6f",
+   "edits": [
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "a23904faaf8e5ed4631dc29f05c93300b031226cc2d6c77c2bf21b3cd3916f58"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "a8bf4f8473728820df54dd7b49b4944e49dc5ef2db8b211bd5995e6a8a1df75f"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "2a09fd92bd43b4133d4fd700e6841b700d4ffe291070d9351c5f775103f7583c"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "c1345f533efc6f8dc9873f8962300a7972f711499901f9d97963a36b71820f79"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "c82a7b1b6f801dc6f24319a5345fe8959e982ee782becd70db1b3caf0a4aeb8d"
+      }
+     ],
+     "delete": 0,
+     "insert": "    if-eqz p1, :cond_1\n\n",
+     "line": 860
+    },
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "0a0ecf823784724ef5a5a193bfc038bb66907eace17ed068d5664b0ccb25ba76"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "25b54a6e55be25d9a3ad487ff159af8d139b9cf91ff38739b7cf7e15996f6795"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "6c33a538c53b5c89ac2f5bf0aebf1658f8353a6c00451c7ca66069d05b03b3d0"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "1325f0fa2341887914181dc6b4f18747f97ead7e6596c099325f55f7ee977017"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "393a44da73fb8cc86352bed8983e1a1f5651d7882b1f9b6fef5875e63a3861c9"
+      }
+     ],
+     "delete": 0,
+     "insert": "    if-eqz p1, :cond_2\n\n",
+     "line": 3015
+    }
+   ],
+   "path": "smali/com/android/bluetooth/btservice/ActiveDeviceManager.smali"
+  },
+  {
+   "after_sha256": "f067a88ea04ef22ae18f4eda3d53a4d80a6fe0c2a32d2a7592eb417a80af510e",
+   "before_sha256": "80f887d8f3e419ac73fc9184f8fb667270f71904bb2fa1ca87764478c8b3a2df",
+   "edits": [
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "4992bd7452f2b451e6a029cbf473c3a508b340ecd8093656dd69ad7c1f1cd104"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "649f22312957975eddaebb13aa7089db088d9462a5585558200372e92c8f9fee"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "b320fbed5787f4e35191605afa2bbc216009bccad098df3793f6c9930b3542cc"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "547a9514835f1ca0bc9db2a081ab11fd2449161c21ec147ca6d39993ed5dbae4"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "6ca7e5c2cb18cc8e98757e4ab85706f1913b836ffd4491f85a3d83c418fa3667"
+      }
+     ],
+     "delete": 0,
+     "insert": "    invoke-virtual {p3}, Landroid/bluetooth/BluetoothCodecConfig;->getCodecType()I\n\n    move-result v1\n\n    const/4 v2, 0x7\n\n    if-eq v1, v2, :cond_4\n\n    const/16 v2, 0xc\n\n    if-eq v1, v2, :cond_4\n\n",
+     "line": 1428
+    }
+   ],
+   "path": "smali/com/android/bluetooth/a2dp/A2dpCodecConfig.smali"
+  },
+  {
+   "after_sha256": "31dc00cfd27937858521fe32a54c6e3e688f0fbd73338cf526d523c82a67d219",
+   "before_sha256": "5d86657df382d41cd9a89926bbaa3b747904edbd2dfc5a8255d255cffe88c463",
+   "edits": [
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "343b1be00cbc5300236a83fd1b0321cb1075743831e9d60f8c7be3689def1f56"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "ca98ed176231cc697f452525d42910e0238b8f65519f9b9ca04b3bcb5d328b68"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "59bac64641b8101c410f1fb84563ab6929b6547244a10ac85f94f414c13233eb"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "b5ac6ea14a774ed09bcbf8729d955deb98fb6b388a7d6112548a2d219a580133"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "85d26848e28b33da3a4c873f21c96267848483503f1b4f0a23e5d1a85eded55e"
+      }
+     ],
+     "delete": 0,
+     "insert": "    invoke-virtual {p0, p1}, Lcom/android/bluetooth/a2dp/A2dpService;->getCodecStatus(Landroid/bluetooth/BluetoothDevice;)Landroid/bluetooth/BluetoothCodecStatus;\n\n    move-result-object v0\n\n    if-eqz v0, :ahalle_hq_stock\n\n    invoke-virtual {v0}, Landroid/bluetooth/BluetoothCodecStatus;->getCodecConfig()Landroid/bluetooth/BluetoothCodecConfig;\n\n    move-result-object v0\n\n    if-eqz v0, :ahalle_hq_stock\n\n    invoke-virtual {v0}, Landroid/bluetooth/BluetoothCodecConfig;->getCodecType()I\n\n    move-result v0\n\n    const/4 v1, 0x7\n\n    if-eq v0, v1, :ahalle_hq_proxy\n\n    const/16 v1, 0xc\n\n    if-ne v0, v1, :ahalle_hq_stock\n\n    :ahalle_hq_proxy\n    const/4 v0, 0x0\n\n    return v0\n\n    :ahalle_hq_stock\n",
+     "line": 1728
+    }
+   ],
+   "path": "smali/com/android/bluetooth/a2dp/A2dpService.smali"
+  },
+  {
+   "after_sha256": "72d4547d93aaf8ee9651a05a015985ab5d44265376abaed7c03974b72075e712",
+   "before_sha256": "f0ca37bb5ebdfdc49029fe0b2117252797a0cfaa22655b07e680f2e0dbee13e0",
+   "edits": [
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "1db721247d20c514e6c3a693d3c2c50e535c430174be83c085f4d8a3e704771a"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "4a82e9df4ce587399b1b62f117ae1819622d7f4fddc95f50ee99652629d2a6ed"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "fd3303446f3928c80aacade17c8f645c3ed0073c21de028e4ed4c282ff139695"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "7b57c4acf632aa5195fad889f49d8e3f353f216e195ae2cf52d8acd881bd353d"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "af3bc10277528284010855eb86b9a58514e93e1bd5c50fad8d5a1426cc01fefc"
+      }
+     ],
+     "delete": 0,
+     "insert": ".method private ahallePrepareClassicHandoff(Landroid/bluetooth/BluetoothDevice;)V\n    .locals 3\n\n    if-eqz p1, :ahalle_handoff_done\n\n    iget-object v0, p0, Lcom/android/bluetooth/le_audio/LeAudioService;->mAudioManager:Landroid/media/AudioManager;\n\n    invoke-virtual {v0}, Landroid/media/AudioManager;->getMode()I\n\n    move-result v0\n\n    if-nez v0, :ahalle_handoff_done\n\n    iget-object v0, p0, Lcom/android/bluetooth/le_audio/LeAudioService;->mActiveAudioOutDevice:Landroid/bluetooth/BluetoothDevice;\n\n    if-eqz v0, :ahalle_handoff_done\n\n    invoke-virtual {p0, v0}, Lcom/android/bluetooth/le_audio/LeAudioService;->getGroupId(Landroid/bluetooth/BluetoothDevice;)I\n\n    move-result v0\n\n    invoke-virtual {p0, p1}, Lcom/android/bluetooth/le_audio/LeAudioService;->getGroupId(Landroid/bluetooth/BluetoothDevice;)I\n\n    move-result v1\n\n    if-ne v0, v1, :ahalle_handoff_done\n\n    const/4 v1, -0x1\n\n    if-eq v0, v1, :ahalle_handoff_done\n\n    invoke-virtual {p0}, Lcom/android/bluetooth/profile/ProfileService;->getAdapterService()Lcom/android/bluetooth/btservice/AdapterService;\n\n    move-result-object v0\n\n    invoke-virtual {v0}, Lcom/android/bluetooth/btservice/AdapterService;->getA2dpService()Ljava/util/Optional;\n\n    move-result-object v0\n\n    invoke-virtual {v0}, Ljava/util/Optional;->isEmpty()Z\n\n    move-result v1\n\n    if-nez v1, :ahalle_handoff_done\n\n    invoke-virtual {v0}, Ljava/util/Optional;->get()Ljava/lang/Object;\n\n    move-result-object v0\n\n    check-cast v0, Lcom/android/bluetooth/a2dp/A2dpService;\n\n    invoke-virtual {v0, p1}, Lcom/android/bluetooth/a2dp/A2dpService;->getConnectionPolicy(Landroid/bluetooth/BluetoothDevice;)I\n\n    move-result v1\n\n    const/16 v2, 0x64\n\n    if-ne v1, v2, :ahalle_handoff_done\n\n    invoke-virtual {v0, p1}, Lcom/android/bluetooth/a2dp/A2dpService;->getConnectionState(Landroid/bluetooth/BluetoothDevice;)I\n\n    move-result v1\n\n    const/4 v2, 0x2\n\n    if-ne v1, v2, :ahalle_handoff_done\n\n    invoke-virtual {v0, p1}, Lcom/android/bluetooth/a2dp/A2dpService;->setActiveDevice(Landroid/bluetooth/BluetoothDevice;)Z\n\n    move-result v1\n\n    if-eqz v1, :ahalle_handoff_done\n\n    invoke-virtual {v0}, Lcom/android/bluetooth/a2dp/A2dpService;->getActiveDevice()Landroid/bluetooth/BluetoothDevice;\n\n    move-result-object v0\n\n    invoke-static {v0, p1}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :ahalle_handoff_done\n\n    const/4 v0, 0x1\n\n    invoke-virtual {p0, v0}, Lcom/android/bluetooth/le_audio/LeAudioService;->removeActiveDevice(Z)Z\n\n    :ahalle_handoff_done\n    return-void\n.end method\n\n",
+     "line": 27269
+    },
+    {
+     "ctx": [
+      {
+       "back": 4,
+       "n": 8,
+       "sha": "d33e7ddb39314b1e163306b8128315c06da80000c7baac4cf86d12afab639d50"
+      },
+      {
+       "back": 8,
+       "n": 16,
+       "sha": "a0f454241742241aada6f6be945acc6a4bdd16482d789caa0d01a91cb81731ef"
+      },
+      {
+       "back": 16,
+       "n": 32,
+       "sha": "c3a123e01ac8edb6d18a0cb63a79c3f6ebd81fb740ea276f8937fdb3e31a28e2"
+      },
+      {
+       "back": 32,
+       "n": 64,
+       "sha": "e2c0884488243d348f52fa8c23c817ae8de8b1bdfc4244494266212f4f61f035"
+      },
+      {
+       "back": 64,
+       "n": 128,
+       "sha": "1df4aabbd76038e7897a27c0cd8041605355e75569db3642d5f1f2557d23bfb4"
+      }
+     ],
+     "delete": 0,
+     "insert": "    invoke-direct {p0, p1}, Lcom/android/bluetooth/le_audio/LeAudioService;->ahallePrepareClassicHandoff(Landroid/bluetooth/BluetoothDevice;)V\n\n",
+     "line": 27439
+    }
+   ],
+   "path": "smali/com/android/bluetooth/le_audio/LeAudioService.smali"
+  }
+ ],
+ "schema": 1
+}

@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "table.h"
+#include "addresses.h"
+
+#ifndef AHALLE_MALLOC_GOT
+#define AHALLE_MALLOC_GOT 0
+#endif
+#ifndef AHALLE_ADDR_BTA_AV_CO
+#define AHALLE_ADDR_BTA_AV_CO 0
+#endif
+#ifndef AHALLE_ADDR_ACTIVE_PEER_CODEC
+#define AHALLE_ADDR_ACTIVE_PEER_CODEC 0
+#endif
+#ifdef AHALLE_AOSP_HAL
+#define AHALLE_TABLE_AOSP 1
+#else
+#define AHALLE_TABLE_AOSP 0
+#endif
+
+extern "C" __attribute__((used, visibility("hidden"))) const ahalle::Table ahalle_table = {
+    {'A', 'H', 'A', 'L', 'L', 'E', 'T', 'B'},
+    AHALLE_ADDR_OPERATOR_NEW,
+    AHALLE_ADDR_APTX_CTOR,
+    AHALLE_ADDR_APTX_HD_CTOR,
+    AHALLE_ADDR_APTX_HD_SET_CONFIG,
+    AHALLE_ADDR_APTX_HD_SET_PEER_CAPS,
+    AHALLE_ADDR_PROPERTY_GET,
+    AHALLE_ADDR_PEER_FIND,
+    AHALLE_ADDR_PEER_CACHE,
+    AHALLE_ADDR_ALARM_NEW,
+    AHALLE_ADDR_ALARM_SET,
+    AHALLE_ADDR_FREE_GOT,
+    AHALLE_ADDR_UI_META,
+    AHALLE_ADDR_UI_VECTOR,
+    AHALLE_ADDR_BTA_AV_CO,
+    AHALLE_ADDR_ACTIVE_PEER_CODEC,
+    AHALLE_MALLOC_GOT,
+    AHALLE_HAL_ADAPTIVE_TYPE,
+    AHALLE_TABLE_AOSP,
+};
