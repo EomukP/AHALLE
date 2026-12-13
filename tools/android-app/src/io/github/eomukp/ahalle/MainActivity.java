@@ -993,8 +993,8 @@ public final class MainActivity extends Activity {
         what.addView(Ui.text(this, "Enables the aptX HD, Adaptive, LL and Lossless codecs that are disabled on Galaxy devices. System files are not modified; Disable or a reboot restores stock.", 13, secondary(), false));
         add(what);
         LinearLayout chips = Ui.card(this, 20, 18);
-        chips.addView(Ui.text(this, "Verified chips", 16, primary(), true));
-        chips.addView(Ui.text(this, "Verified only on Snapdragon (Qualcomm) Galaxy devices. Exynos models are not verified: a codec may not work.", 13, secondary(), false));
+        chips.addView(Ui.text(this, "Verified models", 16, primary(), true));
+        chips.addView(Ui.text(this, "Verified on Snapdragon Galaxy devices (Galaxy Z Fold7, Galaxy S25, Galaxy S25+). On Exynos Galaxy devices, only the aptX HD codec is expected to work, but this has not been verified.", 13, secondary(), false));
         add(chips);
         LinearLayout credit = Ui.card(this, 20, 18);
         credit.addView(Ui.text(this, "Credits", 16, primary(), true));

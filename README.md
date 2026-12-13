@@ -116,7 +116,7 @@ settings and logs stay in `/data/adb/ahalle`; delete that folder if you want the
 
 ## Firmware updates
 
-Here "firmware" means your device's own software, the build shown in Settings > About phone >
+Here "firmware" means your Galaxy device's own software, the build shown in Settings > About phone >
 Software information > Build number. It does not mean your headset's firmware; updating the
 headset changes nothing for AHALLE.
 
