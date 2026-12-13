@@ -52,7 +52,13 @@ public final class ConnectReceiver extends BroadcastReceiver {
         final int rate = saved.optInt("rate", -1), bits = saved.optInt("bits", -1);
         if (family.isEmpty() || mode.isEmpty() || rate < 0 || bits < 0) return;
         RootApi api = new RootApi();
-        if (!api.usePublished(new File(app.getFilesDir(), "bridge-socket"))) { note(app, "bridge not reachable"); return; }
+        // After a reboot the headset can connect a moment before the module opens its bridge:
+        // wait for the bridge instead of giving up.
+        final long bridgeEnd = SystemClock.elapsedRealtime() + 30_000;
+        while (!api.usePublished(new File(app.getFilesDir(), "bridge-socket"))) {
+            if (SystemClock.elapsedRealtime() >= bridgeEnd) { note(app, "bridge not reachable"); return; }
+            pause(3000);
+        }
         final long end = SystemClock.elapsedRealtime() + 45_000;
         String last = null;
         int stable = 0, missing = 0;
