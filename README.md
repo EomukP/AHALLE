@@ -202,8 +202,8 @@ decide whether to attach it. Look through the file before you post it.
 
 ## Credits
 
-- [EmilyTsum](https://github.com/EmilyTsum): author of [Shizuka](https://github.com/EmilyTsum/Shizuka), the project AHALLE is based on.
-- [lukemarshburn](https://github.com/lukemarshburn): author of a Shizuka fork whose saved-mount-namespace activation AHALLE uses.
+- [EmilyTsum](https://github.com/EmilyTsum): author of [Shizuka](https://github.com/EmilyTsum/Shizuka), the project AHALLE is based on. AHALLE would not exist without it, and I am deeply grateful that it was published as open source.
+- [lukemarshburn](https://github.com/lukemarshburn): author of a Shizuka fork. AHALLE uses the saved-mount-namespace activation code from that fork under the same license. I am grateful to them for publishing it as open source.
 - [EomukP](https://github.com/EomukP): this project, with the help of Claude (see AI assistance).
 
 Full copyright and license notices are in [NOTICE](NOTICE).
