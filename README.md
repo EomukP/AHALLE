@@ -138,9 +138,25 @@ can send.
 
 ### How to send one
 
-1. Open the app, go to Settings and tap Save report. It writes a text file you can attach.
-2. Open a [test report](../../issues/new?template=test-report.md) on GitHub and fill in the form.
-3. Attach the saved file. If the install failed, also attach `/data/adb/ahalle/install.log`.
+Either way, you end up with a saved report file and a GitHub issue.
+
+**With the app (easiest)**
+
+1. Open the app, go to Settings and tap Report a problem. If the module cannot be reached,
+   the same button is on the error screen.
+2. Choose where to save the file. The app then opens the empty
+   [test report](https://github.com/EomukP/AHALLE/issues/new?template=test-report.md) form
+   on GitHub.
+3. Fill in the form and attach the saved file.
+
+**By hand**
+
+1. In the app, go to Settings and tap Save report. It writes a text file.
+2. Open the [test report](https://github.com/EomukP/AHALLE/issues/new?template=test-report.md)
+   form on GitHub in a browser and fill it in.
+3. Attach the saved file.
+
+If the install failed, also attach `/data/adb/ahalle/install.log`.
 
 ### What to include
 
@@ -172,6 +188,14 @@ decide whether to attach it. Look through the file before you post it.
 - [Adding a firmware](docs/ADDING-A-FIRMWARE.md)
 - [Build](docs/BUILD.md)
 - [Configuration](config/CONFIG-GUIDE.txt)
+
+## Credits
+
+- [EmilyTsum](https://github.com/EmilyTsum): author of [Shizuka](https://github.com/EmilyTsum/Shizuka), the project AHALLE is based on.
+- [lukemarshburn](https://github.com/lukemarshburn): author of a Shizuka fork whose saved-mount-namespace activation AHALLE uses.
+- [EomukP](https://github.com/EomukP): this project, with the help of Claude (see AI assistance).
+
+Full copyright and license notices are in [NOTICE](NOTICE).
 
 ## Build and license
 
