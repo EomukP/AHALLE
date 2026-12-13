@@ -107,7 +107,8 @@ public final class MainActivity extends Activity {
         }
         tagline = Ui.text(this, "", 10, secondary(), false);
         tagline.setText(styled);
-        tagline.setSingleLine(true);
+        // Two lines at most: on a narrow screen or with a large font the name wraps instead of being cut off.
+        tagline.setMaxLines(2);
         tagline.setAutoSizeTextTypeUniformWithConfiguration(6, 10, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         tagline.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), 0, 0);
         header.addView(tagline, new LinearLayout.LayoutParams(0, WRAP, 1f));
