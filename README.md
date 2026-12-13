@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/icon.svg" width="128" alt="AHALLE icon">
+<img src="docs/assets/icon.svg?v=2" width="128" alt="AHALLE icon">
 
 # AHALLE
 
@@ -13,9 +13,9 @@ for Samsung Galaxy phones, as a KernelSU module
 ![Root KernelSU](https://img.shields.io/badge/root-KernelSU-374151)
 ![License GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-2563EB)
 
-<img src="docs/assets/app-home.png" width="300" alt="AHALLE home screen with aptX Adaptive in use">
+<img src="docs/assets/app-home.png?v=2" width="300" alt="AHALLE home screen with aptX Adaptive in use">
 &nbsp;
-<img src="docs/assets/app-settings.png" width="300" alt="AHALLE settings screen">
+<img src="docs/assets/app-settings.png?v=2" width="300" alt="AHALLE settings screen">
 
 </div>
 
