@@ -6,6 +6,15 @@ Galaxy Z Fold7 (SM-F966N, firmware F966NKSUECZK5, build CP2A.260605.016, Android
 ksud samsung-v2.2): install, activation at boot, and by ear: aptX Adaptive at 44.1 and 96 kHz
 and aptX Lossless with one headset, aptX HD and aptX LL with a second Bluetooth receiver, with
 and without Zygisk and with "Umount modules" on and off.
+
+Galaxy S25 (SM-S931N, firmware S931NKSSEDZK2, build CP2A.260605.016, Android 17, KernelSU
+ksud samsung-v2.2): install, activation at boot, and by ear: aptX Adaptive at 96 kHz and
+aptX Lossless.
+
+Galaxy S25+ (SM-S936N, firmware S936NKSSEDZK1, build CP2A.260605.016, Android 17, KernelSU
+ksud samsung-v2.2): install, activation at boot, and by ear: aptX Adaptive at 96 kHz.
+
+On the S25 and the S25+, Zygisk was not installed and the Bluetooth "Umount modules" setting was not recorded.
 No other phone has been run.
 
 ## Offline tests (`tools/verify_offline.py`)

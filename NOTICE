@@ -19,7 +19,7 @@ The complete corresponding source is published with every release.
 Modifications by EomukP are listed in CHANGELOG.md. In short: one generic module for
 Galaxy phones, instead of a separate port for each model, that makes its patched files
 on the phone from the phone's own stock files and makes them again after a firmware
-update (the Samsung SEH backend was run on a Galaxy Z Fold7 only); support files for
+update (the Samsung SEH backend was run on a Galaxy Z Fold7, a Galaxy S25 and a Galaxy S25+ only); support files for
 the Galaxy S26 Ultra and S26 FE firmware (analysed, not run on those phones); aptX HD,
 Adaptive, LL and Lossless selectable together; automatic re-apply at boot; a new app
 (io.github.eomukp.ahalle) with a codec screen; and an install screen in six languages.

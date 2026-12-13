@@ -23,8 +23,9 @@ AHALLE turns on the Bluetooth codecs that Samsung hides on some phones, and lets
 them in an app. It does not ship any Samsung file. At install it reads the Bluetooth files
 of your own phone, finds where to patch, and makes the patched files on the phone.
 
-> Made for Samsung Galaxy phones with a Snapdragon chip. Verified only on a Galaxy Z Fold7
-> (SM-F966N). Phones with other chips or from other brands will very likely not work.
+> Made for Samsung Galaxy phones with a Snapdragon chip. Verified on a Galaxy Z Fold7
+> (SM-F966N), a Galaxy S25 (SM-S931N) and a Galaxy S25+ (SM-S936N). Phones with other chips
+> or from other brands will very likely not work.
 > It is not guaranteed to work, and the author is not responsible for problems it may
 > cause. Unofficial: not affiliated with Samsung or Qualcomm.
 
@@ -122,6 +123,8 @@ then.
 | Device | Chip | Firmware | Build | Audio HAL | Status |
 |---|---|---|---|---|---|
 | Galaxy Z Fold7 (SM-F966N, KOO) | Snapdragon (SM8750) | F966NKSUECZK5 | CP2A.260605.016, Android 17, security patch 2026-11-05 | Samsung SEH | Verified on the device, with and without NyaZygisk and with Bluetooth "Umount modules" on and off; firmware-update regeneration verified |
+| Galaxy S25 (SM-S931N) | Snapdragon (SM8750) | S931NKSSEDZK2 | CP2A.260605.016, Android 17, security patch 2026-11-05 | Samsung SEH | Verified on the device: install, activation at boot, aptX Adaptive at 96 kHz and aptX Lossless checked by ear |
+| Galaxy S25+ (SM-S936N) | Snapdragon (SM8750) | S936NKSSEDZK1 | CP2A.260605.016, Android 17, security patch 2026-11-05 | Samsung SEH | Verified on the device: install, activation at boot, aptX Adaptive at 96 kHz checked by ear |
 | Galaxy S26 Ultra (SM-S948U1) | Snapdragon | S948U1UEU5BZJA | CP2A.260605.016 | AOSP | Files analysed on a PC; not run |
 | Galaxy S26 FE (SM-S741N) | Exynos | not recorded | not recorded | Samsung SEH | Files analysed on a PC; not run |
 
@@ -204,4 +207,4 @@ See [docs/BUILD.md](docs/BUILD.md). GPL-2.0-only. AHALLE is a modified version o
 
 ## AI assistance
 
-This project was developed by EomukP using Claude (Anthropic's AI models) as coding assistants for writing and reviewing code, tests and documentation: mainly Claude Sonnet 5.5, with Claude Opus 5.5 as a secondary model. The patches were checked with the offline test suite and on a real Galaxy Z Fold7 only. Other phones have not been tested.
+This project was developed by EomukP using Claude (Anthropic's AI models) as coding assistants for writing and reviewing code, tests and documentation: mainly Claude Sonnet 5.5, with Claude Opus 5.5 as a secondary model. The patches were checked with the offline test suite and on real Galaxy Z Fold7, Galaxy S25 and Galaxy S25+ phones. Other phones have not been tested.

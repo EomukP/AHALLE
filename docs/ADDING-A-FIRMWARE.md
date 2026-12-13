@@ -22,7 +22,7 @@ the audio HAL type, not after a phone. Each was derived from one reference phone
 | `seh` | Samsung SEH (`libsehbluetooth_audio_session_aidl.so`) | Samsung Galaxy Z Fold7 (SM-F966N), firmware F966NKSUECZK5 |
 | `aosp` | AOSP (`libbluetooth_audio_session_aidl.so`) | Samsung Galaxy S26 Ultra (SM-S948U1), firmware S948U1UEU5BZJA |
 
-Only the Fold7 was run on a real device. The S26 Ultra files were analysed on a PC.
+The Fold7, the S25 and the S25+ (all on the `seh` template) were run on real devices. The S26 Ultra files were analysed on a PC.
 
 ## Adding a variant
 
