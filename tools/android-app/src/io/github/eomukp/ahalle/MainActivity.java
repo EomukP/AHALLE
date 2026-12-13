@@ -150,6 +150,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onResume() {
         super.onResume(); resumed = true; ui.postDelayed(poll, 4000);
+        autoCheckUpdate();
         if (!btWatching) {
             android.content.IntentFilter filter = new android.content.IntentFilter();
             filter.addAction(android.bluetooth.BluetoothDevice.ACTION_ACL_CONNECTED);
@@ -646,6 +647,7 @@ public final class MainActivity extends Activity {
             hero.addView(bar, lp);
         }
         add(hero);
+        updateBanner();
         if (state.equals("inactive") && !loading) {
             LinearLayout offer = Ui.card(this, 20, 18);
             offer.setBackground(Ui.gradient(this, 0xFF0F766E, 0xFF0B5F58, 20));
@@ -797,6 +799,9 @@ public final class MainActivity extends Activity {
         section("App");
         row("Theme", themeName(), this::pickTheme);
         row("Language", languageName(), this::pickLanguage);
+        section("Updates");
+        updatesCard();
+        row("Check now", null, this::checkUpdateNow, !updateBusy);
         section("If something seems wrong");
         row("Check again", "Reload module status", () -> perform("Checking", () -> { moduleStatus = api.call("control", 30, "status"); return "OK:Updated."; }), !working);
         row("Enable again", "Apply again, e.g. after Bluetooth restarts", this::activate, !working && !busyEnabling);
@@ -805,6 +810,50 @@ public final class MainActivity extends Activity {
         row("What does it do?", "Unlocks the aptX HD, Adaptive, LL and Lossless codecs that are disabled on Galaxy phones. System files are not modified; Disable or a reboot restores stock.", null);
         row("Verified chips", "Verified only on Snapdragon (Qualcomm) Galaxy phones. Exynos models are not verified: a codec may not work.", null);
         row("Test reports", "Tried it on another phone? Report the result, success or failure, with the model and firmware. Use Save report.", null);
+    }
+    private boolean updateBusy;
+    private String versionName() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "0"; }
+    }
+    private void updateBanner() {
+        final String version = UpdateCheck.newerVersion(this, versionName());
+        final String url = UpdateCheck.pageUrl(this);
+        if (version == null || url == null) return;
+        row(T.f("AHALLE %s is available", version), "Open", () -> {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); } catch (Exception e) { toast("Something went wrong"); }
+        });
+    }
+    private void updatesCard() {
+        LinearLayout card = Ui.card(this, 20, 18);
+        LinearLayout head = Ui.row(this);
+        LinearLayout words = Ui.column(this);
+        words.addView(Ui.text(this, "Check for updates", 16, primary(), true));
+        words.addView(Ui.text(this, "Look for a newer AHALLE on GitHub when the app opens. GitHub can see your IP address.", 13, secondary(), false));
+        head.addView(words, new LinearLayout.LayoutParams(0, WRAP, 1f));
+        android.widget.Switch toggle = new android.widget.Switch(this);
+        toggle.setChecked(UpdateCheck.enabled(this));
+        toggle.setOnCheckedChangeListener((view, on) -> { UpdateCheck.enable(this, on); if (on) autoCheckUpdate(); render(); });
+        head.addView(toggle);
+        card.addView(head);
+        add(card);
+    }
+    /** Runs the check in the background when it is turned on and a day has passed. */
+    private void autoCheckUpdate() {
+        if (!UpdateCheck.due(this) || updateBusy) return;
+        updateBusy = true;
+        workers.execute(() -> { UpdateCheck.run(getApplicationContext()); ui.post(() -> { updateBusy = false; render(); }); });
+    }
+    private void checkUpdateNow() {
+        if (updateBusy) return;
+        updateBusy = true; render();
+        workers.execute(() -> {
+            final boolean done = UpdateCheck.run(getApplicationContext());
+            ui.post(() -> {
+                updateBusy = false;
+                toast(!done ? "Could not check for updates." : UpdateCheck.newerVersion(this, versionName()) != null ? T.f("AHALLE %s is available", UpdateCheck.newerVersion(this, versionName())) : "You have the latest version.");
+                render();
+            });
+        });
     }
     private String report;
     private void saveReport() {

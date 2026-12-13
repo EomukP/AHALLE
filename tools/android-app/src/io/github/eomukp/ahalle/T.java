@@ -55,6 +55,14 @@ final class T {
         add("Pick the quality, then switch", "음질을 고르고 전환하세요", "音質を選んで切り替えます", "选择音质后切换", "Elige la calidad y cambia", "Choisissez la qualité, puis basculez");
         add("MODE", "모드", "モード", "模式", "MODO", "MODE");
         add("If there is no sound after changing the sample rate, turn the headset off and on.", "샘플링 레이트를 바꾼 뒤 소리가 나지 않으면 헤드셋을 껐다 켜세요.", "サンプリングレートを変えても音が出ない場合は、ヘッドセットの電源を入れ直してください。", "更改采样率后如果没有声音，请关闭并重新打开耳机。", "Si no hay sonido tras cambiar la frecuencia de muestreo, apaga y vuelve a encender los auriculares.", "Si le son est coupé après le changement de fréquence d'échantillonnage, éteignez puis rallumez le casque.");
+        add("Updates", "업데이트", "アップデート", "更新", "Actualizaciones", "Mises à jour");
+        add("Check for updates", "업데이트 확인", "アップデートを確認", "检查更新", "Buscar actualizaciones", "Rechercher des mises à jour");
+        add("Look for a newer AHALLE on GitHub when the app opens. GitHub can see your IP address.", "앱을 열 때 GitHub에서 새 AHALLE가 있는지 확인합니다. GitHub에는 사용자의 IP 주소가 보입니다.", "アプリを開くときに GitHub で新しい AHALLE を確認します。GitHub にはあなたの IP アドレスが見えます。", "打开应用时在 GitHub 上查找新版 AHALLE。GitHub 能看到你的 IP 地址。", "Busca una versión más reciente de AHALLE en GitHub al abrir la app. GitHub puede ver tu dirección IP.", "Recherche une version plus récente d'AHALLE sur GitHub à l'ouverture de l'app. GitHub peut voir votre adresse IP.");
+        add("Check now", "지금 확인", "今すぐ確認", "立即检查", "Comprobar ahora", "Vérifier maintenant");
+        add("AHALLE %s is available", "AHALLE %s 버전이 있습니다", "AHALLE %s が利用可能です", "AHALLE %s 已发布", "AHALLE %s está disponible", "AHALLE %s est disponible");
+        add("Open", "열기", "開く", "打开", "Abrir", "Ouvrir");
+        add("You have the latest version.", "최신 버전입니다.", "最新バージョンです。", "已是最新版本。", "Tienes la última versión.", "Vous avez la dernière version.");
+        add("Could not check for updates.", "업데이트를 확인하지 못했습니다.", "アップデートを確認できませんでした。", "无法检查更新。", "No se pudo buscar actualizaciones.", "Impossible de rechercher des mises à jour.");
         add("SAMPLE RATE · kHz", "샘플링 레이트 · kHz", "サンプリングレート · kHz", "采样率 · kHz", "FRECUENCIA DE MUESTREO · kHz", "FRÉQUENCE D'ÉCHANTILLONNAGE · kHz");
         add("BIT DEPTH", "비트 심도", "ビット深度", "位深", "PROFUNDIDAD DE BITS", "PROFONDEUR DE BITS");
         add("Low latency", "저지연", "低遅延", "低延迟", "Baja latencia", "Faible latence");
