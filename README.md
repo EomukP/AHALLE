@@ -28,7 +28,7 @@ of your own phone, finds where to patch, and makes the patched files on the phon
 > It is not guaranteed to work, and the author is not responsible for problems it may
 > cause. Unofficial: not affiliated with Samsung or Qualcomm.
 
-## ✨ What you get
+## What you get
 
 - aptX HD, aptX Adaptive (HQ and LL) and aptX Lossless, selectable together with SBC, AAC,
   aptX and LDAC.
@@ -37,11 +37,11 @@ of your own phone, finds where to patch, and makes the patched files on the phon
 - Patched files made again automatically after a firmware update.
 - Install screen and app in English, Korean, Japanese, Chinese, Spanish and French.
 
-## 📋 Requirements
+## Requirements
 
 - A rooted Samsung Galaxy with KernelSU. Temporary root is fine; see Firmware updates.
 
-## 📲 Install
+## Install
 
 1. Download the zip from the Releases page.
 2. In KernelSU, install the zip. The install screen shows four steps and how long each took.
@@ -51,7 +51,7 @@ of your own phone, finds where to patch, and makes the patched files on the phon
 
 If a step fails, the screen says why and that your phone is unchanged.
 
-## ⏸️ Disable
+## Disable
 
 "Disable" in the app puts Bluetooth back to stock and stops it from coming back at boot.
 Manual restore:
@@ -60,14 +60,14 @@ Manual restore:
 su -c 'sh /data/adb/modules/ahalle/control.sh rollback'
 ```
 
-## 🔄 Firmware updates
+## Firmware updates
 
 Patched files only fit the firmware they were made from. After an update, once root is back,
 AHALLE notices that the stock files changed, makes new patched files and applies them at that
 boot. If it cannot find the patch locations, it applies nothing, Bluetooth stays stock, and
 the app shows "Firmware not supported". Install a newer AHALLE then.
 
-## ✅ Tested devices
+## Tested devices
 
 | Device | Chip | Status |
 |---|---|---|
@@ -75,17 +75,17 @@ the app shows "Firmware not supported". Install a newer AHALLE then.
 | Galaxy S26 Ultra (SM-S948U1) | Snapdragon | Files analysed on a PC; not run |
 | Galaxy S26 FE (SM-S741N) | Exynos | Files analysed on a PC; not run |
 
-## 🐞 Reports
+## Reports
 
 Please report your result on any phone you try, working or not: model, firmware, which
 codecs showed up and which really played. In the app use Save report. The install log is
 `/data/adb/ahalle/install.log`.
 
-## 🛠️ Build and license
+## Build and license
 
 See [docs/BUILD.md](docs/BUILD.md). GPL-2.0-only. AHALLE is a modified version of Shizuka by
 EmilyTsum; credits and third-party notices are in [NOTICE](NOTICE).
 
-## 🤖 AI assistance
+## AI assistance
 
 This project was developed by EomukP using Claude (Anthropic's AI models) as coding assistants for writing and reviewing code, tests and documentation: mainly Claude Sonnet 5.5, with Claude Opus 5.5 as a secondary model. The patches were checked with the offline test suite and on a real Galaxy Z Fold7 only. Other phones have not been tested.
