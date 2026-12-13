@@ -39,26 +39,60 @@ of your own phone, finds where to patch, and makes the patched files on the phon
 
 ## Requirements
 
-- A rooted Samsung Galaxy with KernelSU. Temporary root is fine; see Firmware updates.
+- A Samsung Galaxy phone with a Snapdragon chip and KernelSU. The module uses KernelSU's
+  own busybox, so other root managers are not supported. Temporary root is fine; see
+  Firmware updates.
+- Earphones or a speaker that support the codec you want. The app shows "Not supported by
+  this headset" for the others.
 
 ## Install
 
 1. Download the zip from the Releases page.
 2. In KernelSU, install the zip. The install screen shows four steps and how long each took.
+   It only reads your stock files and makes patched copies. Nothing is applied yet and
+   nothing in the system is changed.
 3. Reboot and get root again.
 4. In the KernelSU module list, open AHALLE's Action and tap Enable. The AHALLE app on the
-   home screen works too.
+   home screen works too. Bluetooth disconnects for a few seconds while it is enabled.
 
-If a step fails, the screen says why and that your phone is unchanged.
+If a step fails, the screen says why and that your phone is unchanged. See
+[Troubleshooting](docs/TROUBLESHOOTING.md).
+
+## Use
+
+Connect your headset and open the app. It shows the codec in use and the others the headset
+offers. Tap a codec to switch. aptX Adaptive lets you choose the mode (HQ or Low latency),
+the sample rate and the bit depth. If there is no sound after changing the sample rate,
+switch the headset off and on.
+
+The app remembers your last choice for each headset and selects it again when the headset
+connects. Once you have tapped Enable, AHALLE applies itself at every boot; you do not need
+to enable it again.
+
+## Update the module
+
+Install the new zip over the old one in KernelSU and reboot. Your choice to keep it
+enabled stays.
 
 ## Disable
 
-"Disable" in the app puts Bluetooth back to stock and stops it from coming back at boot.
+"Disable" in the app puts Bluetooth back to stock and stops it from coming back at boot. It
+removes the mounts, restores the system settings AHALLE changed, restarts Bluetooth and
+checks that the stock files are back. A reboot while it is disabled also returns to stock.
+To enable it again, tap Enable.
+
 Manual restore:
 
 ```sh
 su -c 'sh /data/adb/modules/ahalle/control.sh rollback'
 ```
+
+If Bluetooth stops running while AHALLE is applied, AHALLE restores stock by itself.
+
+## Uninstall
+
+Remove the module in KernelSU. This restores stock and removes the AHALLE app. Your
+settings and logs stay in `/data/adb/ahalle`; delete that folder if you want them gone.
 
 ## Firmware updates
 
