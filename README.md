@@ -19,7 +19,7 @@ for Samsung Galaxy devices, as a KernelSU module
 
 </div>
 
-AHALLE is built on [Shizuka](https://github.com/EmilyTsum/Shizuka), an experimental KernelSU
+AHALLE is built on [Shizuka](https://github.com/EmilyTsum/Shizuka), a KernelSU
 module that enables aptX Adaptive, LL and a separate Lossless option on the Galaxy S25.
 Shizuka only works on the exact device and firmware it was built for, so every other model
 needs a port of its own.
