@@ -42,8 +42,7 @@ of your own phone, finds where to patch, and makes the patched files on the phon
 - A Samsung Galaxy phone with a Snapdragon chip and KernelSU. The module uses KernelSU's
   own busybox, so other root managers are not supported. Temporary root is fine; see
   Firmware updates.
-- Earphones or a speaker that support the codec you want. The app shows "Not supported by
-  this headset" for the others.
+- Earphones, headphones or a speaker with aptX HD, Adaptive, LL or Lossless support.
 
 ## Install
 
