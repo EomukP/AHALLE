@@ -19,9 +19,15 @@ for Samsung Galaxy phones, as a KernelSU module
 
 </div>
 
-AHALLE turns on the Bluetooth codecs that Samsung hides on some phones, and lets you pick
-them in an app. It does not ship any Samsung file. At install it reads the Bluetooth files
-of your own phone, finds where to patch, and makes the patched files on the phone.
+AHALLE is built on [Shizuka](https://github.com/EmilyTsum/Shizuka), an experimental KernelSU
+module that enables aptX Adaptive, LL and a separate Lossless option on the Galaxy S25.
+Shizuka only works on the exact phone and firmware it was built for, so every other model
+needs a port of its own.
+
+AHALLE is a single module for Galaxy phones, with no port per model. At install it reads the
+Bluetooth files already on your phone, finds where to patch, and makes the patched files
+right there on the phone. It enables aptX HD, Adaptive, LL and Lossless, which you pick in
+an app.
 
 > Made for Samsung Galaxy phones with a Snapdragon chip. Verified on a Galaxy Z Fold7
 > (SM-F966N), a Galaxy S25 (SM-S931N) and a Galaxy S25+ (SM-S936N). Phones with other chips
