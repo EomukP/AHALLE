@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="128" height="128" role="img" aria-label="AHALLE icon">
+  <rect width="108" height="108" rx="24" fill="#1E1B4B"/>
+  <g stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M34 62V70" stroke="#5EEAD4"/>
+    <path d="M46 48V78" stroke="#2DD4BF"/>
+    <path d="M58 34V84" stroke="#A78BFA"/>
+    <path d="M70 44V70" stroke="#E9D5FF"/>
+    <path d="M82 54V62" stroke="#FFFFFF"/>
+  </g>
+</svg>

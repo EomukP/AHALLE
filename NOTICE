@@ -1,0 +1,48 @@
+AHALLE - aptX HD, Adaptive, LL and Lossless Enabler
+Copyright (C) 2026 EomukP
+
+This project is a modified version of Shizuka.
+
+  Shizuka
+  Copyright (C) EmilyTsum
+  Licensed under the GNU General Public License, version 2 only.
+
+  The Zygisk saved-mount-namespace activation (zygisk_namespaces, snapshot_mount,
+  snapshot_unmount in module/control.sh) comes from lukemarshburn/Shizuka, a GPL-2.0
+  fork of the above for the Galaxy S26 Ultra.
+
+AHALLE is distributed under the same license (GPL-2.0-only); see LICENSE.
+The complete corresponding source is published with every release.
+
+Modifications by EomukP are listed in CHANGELOG.md. In short: a Galaxy Z Fold7
+(SM-F966N) backend; one generic module that makes its patched files on the phone from
+the phone's own stock files and makes them again after a firmware update; support
+files for the Galaxy S26 Ultra and S26 FE firmware (analysed, not run on those
+phones); aptX HD, Adaptive, LL and Lossless selectable together; automatic re-apply
+at boot; a new app (io.github.eomukp.ahalle) with a codec screen; and an install
+screen in six languages.
+
+Trademarks and affiliation
+  This is an unofficial community project. It is not made, endorsed or supported
+  by Samsung Electronics or Qualcomm Technologies. Samsung, Galaxy and One UI are
+  trademarks of Samsung Electronics. aptX, aptX HD, aptX Adaptive and aptX Lossless
+  are trademarks of Qualcomm Technologies, Inc. Names are used only to describe
+  what the software works with.
+
+Samsung software
+  The module does not ship Samsung binaries. It is built from, and refuses to run
+  without, the exact stock files of the phone it was made for.
+  The patched files are made on the phone and are not distributed. Do not share them.
+
+Third-party software
+  The AHALLE app uses only the Android framework.
+
+  The module zip bundles Apktool 3.0.3 (generic/apktool.jar), converted to dex so it
+  can run on the phone. It is used to read and rebuild the Bluetooth app of the
+  phone it is installed on. It is not modified.
+    Apktool - Copyright (C) Apktool contributors
+    Licensed under the Apache License, Version 2.0.
+    https://github.com/iBotPeaches/Apktool
+  Apktool contains smali/baksmali, Guava, Apache Commons, the ANTLR 3 runtime and
+  other libraries, each under its own license. The license texts are in
+  third-party/APKTOOL-LICENSES.txt.
