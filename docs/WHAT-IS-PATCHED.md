@@ -21,9 +21,24 @@ They do these jobs:
 
 ## 2. Audio HAL library
 
-One hook converts the codec configuration for the HAL. Samsung firmware uses
-`libsehbluetooth_audio_session_aidl.so`, AOSP-style firmware uses
+One hook, on `IsOffloadCodecConfigurationValid` (the check of an offload codec
+configuration) in the Samsung vendor codec code. The conversion of the codec configuration
+for the HAL is done in the native library by the `A2dpAptxToHalConfig` hook. Samsung firmware
+uses `libsehbluetooth_audio_session_aidl.so`, AOSP-style firmware uses
 `libbluetooth_audio_session_aidl.so`; the module detects which one is registered.
+
+### The 25 native hooks
+
+| Area | Hooked stock functions |
+|---|---|
+| Codec comparison | `A2DP_CodecEquals`, `A2DP_CodecTypeEquals`, `A2DP_VendorCodecEqualsAptxHd`, `A2DP_VendorCodecTypeEqualsAptxHd`, `A2DP_VendorCodecTypeEquals` |
+| Codec index and SEP lookup | `A2DP_SourceCodecIndex`, `A2DP_VendorSourceCodecIndex`, `source_codec_index`, `bta_av_co_get_sep_info_idx` |
+| Codec creation and support | `A2dpCodecConfig::createCodec`, `A2dpCodecs::isSupportedCodecSs`, `getSupportedCodecTypesNative`, `newBluetoothCodecType`, `prepareCodecPreferences`, `setCodecUserConfig`, `getCodecSpecificConfig` |
+| AVDTP configuration | `avdt_msg_bld_cfg`, `avdt_msg_prs_cfg`, `avdt_msg_send`, `A2DP_InitCodecConfig` |
+| Controller | `BTM_VendorSpecificCommand`, `BtaAvCo::UpdateAllSelectableSourceCodecs` |
+| Hand-over to the HAL | `A2dpAptxToHalConfig`, `IsCodecOffloadingEnabled`, `bta2dp_audio_config_callback` |
+
+The areas are grouped by the name of each function.
 
 ## 3. Bluetooth app (`Bluetooth.apk`, 6 smali files)
 

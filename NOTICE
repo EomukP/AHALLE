@@ -6,10 +6,12 @@ This project is a modified version of Shizuka.
   Shizuka
   Copyright (C) EmilyTsum
   Licensed under the GNU General Public License, version 2 only.
+  https://github.com/EmilyTsum/Shizuka
 
   The Zygisk saved-mount-namespace activation (zygisk_namespaces, snapshot_mount,
   snapshot_unmount in module/control.sh) comes from lukemarshburn/Shizuka, a GPL-2.0
   fork of the above for the Galaxy S26 Ultra.
+  https://github.com/lukemarshburn/Shizuka
 
 AHALLE is distributed under the same license (GPL-2.0-only); see LICENSE.
 The complete corresponding source is published with every release.
