@@ -79,7 +79,9 @@ public final class ConnectReceiver extends BroadcastReceiver {
                 if (!CodecMemory.supports(state, family, rate, bits)) {
                     // Right after connecting, the headset's codec list is still changing: look again a few times.
                     if (++missing <= 3) { note(app, family + " not offered yet, looking again"); pause(4000); continue; }
-                    note(app, "headset no longer offers " + family); return;
+                    // The remembered codec is kept: the headset may simply be connected in another mode right now.
+                    note(app, "headset no longer offers " + family + "; kept the remembered codec");
+                    return;
                 }
                 note(app, "selecting " + family);
                 api.json("playback", 25, "select", "active", family, mode, Integer.toString(rate), Integer.toString(bits));

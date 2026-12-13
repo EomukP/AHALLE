@@ -66,6 +66,13 @@ final class T {
         add("Report a problem", "문제 신고", "問題を報告", "报告问题", "Informar de un problema", "Signaler un problème");
         add("Saves a report and opens the GitHub issue form", "보고서를 저장하고 GitHub 이슈 양식을 엽니다", "レポートを保存し、GitHub の Issue フォームを開きます", "保存报告并打开 GitHub 问题表单", "Guarda un informe y abre el formulario de incidencias de GitHub", "Enregistre un rapport et ouvre le formulaire de ticket GitHub");
         add("Report saved. Attach it to the issue.", "보고서를 저장했습니다. 이슈에 첨부하세요.", "レポートを保存しました。Issue に添付してください。", "报告已保存。请将其附加到问题中。", "Informe guardado. Adjúntalo a la incidencia.", "Rapport enregistré. Joignez-le au ticket.");
+        add("AHALLE is still starting", "AHALLE가 아직 시작 중입니다", "AHALLE はまだ起動中です", "AHALLE 仍在启动", "AHALLE todavía se está iniciando", "AHALLE démarre encore");
+        add("The module is still setting up after boot. Wait a minute and try again.", "모듈이 부팅 후 준비 중입니다. 잠시 기다린 뒤 다시 시도하세요.", "モジュールは起動後の準備中です。1 分ほど待ってからもう一度お試しください。", "模块在开机后仍在准备中。请稍等片刻再试。", "El módulo aún se está preparando tras el arranque. Espera un minuto e inténtalo de nuevo.", "Le module termine encore sa préparation après le démarrage. Patientez une minute puis réessayez.");
+        add("Update channel", "업데이트 채널", "アップデートチャンネル", "更新渠道", "Canal de actualizaciones", "Canal de mises à jour");
+        add("Stable", "안정", "安定版", "稳定版", "Estable", "Stable");
+        add("Beta", "베타", "ベータ", "测试版", "Beta", "Bêta");
+        add("Tested releases only.", "검증된 정식 릴리스만 받습니다.", "検証済みの正式リリースのみ。", "仅限经过验证的正式版本。", "Solo versiones probadas.", "Versions testées uniquement.");
+        add("New builds before they are final. May have bugs. You also get stable releases.", "정식 전의 새 빌드입니다. 문제가 있을 수 있습니다. 안정 릴리스도 함께 받습니다.", "正式版の前の新しいビルドです。不具合がある場合があります。安定版も受け取ります。", "正式发布前的新版本，可能有问题。也会收到稳定版。", "Compilaciones nuevas antes de ser finales. Pueden tener errores. También recibes las versiones estables.", "Nouvelles versions avant leur sortie finale. Elles peuvent contenir des bogues. Vous recevez aussi les versions stables.");
         add("SAMPLE RATE · kHz", "샘플링 레이트 · kHz", "サンプリングレート · kHz", "采样率 · kHz", "FRECUENCIA DE MUESTREO · kHz", "FRÉQUENCE D'ÉCHANTILLONNAGE · kHz");
         add("BIT DEPTH", "비트 심도", "ビット深度", "位深", "PROFUNDIDAD DE BITS", "PROFONDEUR DE BITS");
         add("Low latency", "저지연", "低遅延", "低延迟", "Baja latencia", "Faible latence");

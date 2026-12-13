@@ -67,7 +67,31 @@ case "$companion_uid" in ''|*[!0-9]*) fail 'invalid companion UID';;esac
 expected=$(cat "$MODDIR/policy.sha256")
 actual=$(sha "$MODDIR/policy.dex")
 [ "$actual" = "$expected" ] || fail 'policy.dex hash mismatch'
+# One line per start, so a replaced session can be explained later (the file stays short).
+start_log() {
+ line="$("$BB" date +%H:%M:%S) $1 uid=$companion_uid by=$("$BB" tr '\000' ' ' < "/proc/$PPID/cmdline" 2>/dev/null | "$BB" cut -c1-90)"
+ log="$STATE/settings-bridge-starts.log"
+ [ ! -L "$log" ] || return 0
+ { [ -f "$log" ] && "$BB" tail -n 19 "$log"; printf '%s\n' "$line"; } > "$log.tmp" 2>/dev/null && "$BB" mv -f "$log.tmp" "$log" 2>/dev/null || true
+}
+# A bridge that still runs for the same app is reused: replacing it would cut the session the app is on.
+if [ -f "$record" ] && [ ! -L "$record" ] && [ "$("$BB" stat -c '%u' "$record")" = 0 ] && [ "$("$BB" stat -c '%s' "$record")" -le 4096 ] && [ -z "${AHALLE_BRIDGE_RESTART:-}" ];then
+ live_pid=$("$BB" sed -n 's/.*"pid":\([0-9][0-9]*\).*/\1/p' "$record")
+ live_start=$("$BB" sed -n 's/.*"start":"\([0-9][0-9]*\)".*/\1/p' "$record")
+ live_socket=$("$BB" sed -n 's/.*"socket":"\(ahalle-settings-[a-f0-9-]*\)".*/\1/p' "$record")
+ live_uid=$("$BB" sed -n 's/.*"companion_uid":\([0-9][0-9]*\).*/\1/p' "$record")
+ if [ "$live_uid" = "$companion_uid" ] && [ -n "$live_socket" ] && process_matches "$live_pid" "$live_start";then
+  live_cmd=$("$BB" tr '\000' '\n' < "/proc/$live_pid/cmdline" 2>/dev/null || true)
+  if printf '%s\n' "$live_cmd" | "$BB" grep -Fx SettingsBridge >/dev/null && printf '%s\n' "$live_cmd" | "$BB" grep -Fx "$MODDIR" >/dev/null && printf '%s\n' "$live_cmd" | "$BB" grep -Fx "$live_socket" >/dev/null;then
+   publish_socket "$live_socket" "$companion_uid"
+   start_log reused
+   printf '%s\n' "$live_socket"
+   exit 0
+  fi
+ fi
+fi
 stop_bridge
+start_log started
 socket="ahalle-settings-$(cat /proc/sys/kernel/random/uuid)"
 export CLASSPATH="$MODDIR/policy.dex"
 "$BB" setsid app_process /system/bin SettingsBridge "$MODDIR" "$socket" "$companion_uid" $persistent 8>&- > "$STATE/settings-bridge.log" 2>&1 < /dev/null &

@@ -83,10 +83,37 @@ final class RootApi {
         bind(last);
     }
     private static Unavailable ended() {
-        return new Unavailable("session", "The root session has ended. Retry to request root again.");
+        return new Unavailable("session", ENDED);
     }
+    private java.io.File published;
+    /** The file where the module writes the name of its current bridge socket. */
+    void publishedFile(java.io.File file) { published = file; }
+    private String publishedName() {
+        try {
+            byte[] data = new byte[128];
+            int length;
+            try (java.io.FileInputStream in = new java.io.FileInputStream(published)) { length = in.read(data); }
+            if (length < 1) return null;
+            String name = new String(data, 0, length, StandardCharsets.UTF_8).trim();
+            return name.matches("ahalle-settings-[a-f0-9-]{36}") ? name : null;
+        } catch (Exception none) {
+            return null;
+        }
+    }
+    /** If the bridge was replaced (the module started a new one), follow it once instead of failing. */
     private LocalSocket connect(int timeout) throws Exception {
-        String name = socketName;
+        try {
+            return open(socketName, timeout);
+        } catch (Unavailable first) {
+            if (published == null || !ENDED.equals(first.getMessage())) throw first;
+            String fresh = publishedName();
+            if (fresh == null || fresh.equals(socketName)) throw first;
+            socketName = fresh; // Same session generation: the request in flight keeps its result.
+            return open(fresh, timeout);
+        }
+    }
+    private static final String ENDED = "The root session has ended. Retry to request root again.";
+    private LocalSocket open(String name, int timeout) throws Exception {
         if (name == null) throw ended();
         LocalSocket socket = new LocalSocket();
         try {

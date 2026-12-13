@@ -19,7 +19,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -112,10 +111,6 @@ public final class MainActivity extends Activity {
         tagline.setAutoSizeTextTypeUniformWithConfiguration(6, 10, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         tagline.setPadding(Ui.dp(this, 10), Ui.dp(this, 6), 0, 0);
         header.addView(tagline, new LinearLayout.LayoutParams(0, WRAP, 1f));
-        TextView more = Ui.text(this, "⋮", 24, primary(), false);
-        more.setGravity(Gravity.CENTER);
-        Ui.tap(more, () -> menu(more));
-        header.addView(more, new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44)));
         root.addView(header, new LinearLayout.LayoutParams(MATCH, WRAP));
         scroll = new ScrollView(this);
         scroll.setFillViewport(true);
@@ -177,16 +172,6 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("page", page); super.onSaveInstanceState(out); }
     @Override public void onBackPressed() { if (!page.equals("home")) show("home"); else super.onBackPressed(); }
 
-    private void menu(View anchor) {
-        PopupMenu popup = new PopupMenu(this, anchor);
-        popup.getMenu().add(0, 1, 0, T.t("Refresh"));
-        popup.getMenu().add(0, 2, 1, T.t("Copy status"));
-        popup.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == 1) refresh(true); else copy("AHALLE status", pretty(snapshot));
-            return true;
-        });
-        popup.show();
-    }
     private void show(String next) { page = next; notice = null; render(); scroll.scrollTo(0, 0); refresh(next.equals("module") || next.equals("home")); }
 
     // ---- data --------------------------------------------------------------------------------
@@ -203,7 +188,22 @@ public final class MainActivity extends Activity {
             try {
                 // Opened from the launcher: ask for root ourselves instead of needing KernelSU Action.
                 if (!api.bound() && requestGeneration[0] == api.generation()) {
-                    if (!api.usePublished(new java.io.File(getFilesDir(), "bridge-socket"))) api.startWithSu(android.os.Process.myUid());
+                    java.io.File published = new java.io.File(getFilesDir(), "bridge-socket");
+                    api.publishedFile(published);
+                    boolean ready = api.usePublished(published);
+                    // Right after boot the module may still be setting up: give its bridge time before asking for su.
+                    final boolean earlyBoot = android.os.SystemClock.elapsedRealtime() < 10 * 60 * 1000;
+                    for (long end = System.currentTimeMillis() + 30000; !ready && earlyBoot && System.currentTimeMillis() < end; ) {
+                        Thread.sleep(3000);
+                        ready = api.usePublished(published);
+                    }
+                    if (!ready) {
+                        try { api.startWithSu(android.os.Process.myUid()); }
+                        catch (RootApi.Unavailable denied) {
+                            if (earlyBoot) throw new RootApi.Unavailable("starting", "The module is still setting up after boot. Wait a minute and try again.");
+                            throw denied;
+                        }
+                    }
                     requestGeneration[0] = api.generation();
                 }
                 fresh = api.json("status", 20);
@@ -227,10 +227,10 @@ public final class MainActivity extends Activity {
             final String message = failed, kind = failedKind, m = modText;
             ui.post(() -> {
                 if (isDestroyed() || requestGeneration[0] != api.generation()) return;
-                refreshing = false; error = message; errorKind = kind;
+                refreshing = false; spinReload = false; error = message; errorKind = kind;
                 if (message != null) {
                     // A dead session is dropped so the next retry starts a new root session.
-                    if ("session".equals(kind)) api.bind(null);
+                    if ("session".equals(kind) || "starting".equals(kind)) api.bind(null);
                     snapshot = new JSONObject(); playback = new JSONObject();
                     updatedAt = 0; page = "home";
                     render(); return;
@@ -408,7 +408,10 @@ public final class MainActivity extends Activity {
             if (rateList.contains(r)) startRate = r;
             if (bitList.contains(b)) startBits = b;
         }
-        final int[] pick = { Math.max(0, modeList.indexOf(seen != null && family.equals(seen.optString("family")) ? seen.optString("mode") : "")), startRate, startBits };
+        final boolean playingThis = seen != null && family.equals(seen.optString("family"));
+        final String playingMode = playingThis ? seen.optString("mode") : "";
+        final int playingRate = startRate, playingBits = startBits;
+        final int[] pick = { Math.max(0, modeList.indexOf(playingMode)), startRate, startBits };
         final LinearLayout panel = Ui.column(this);
         panel.setBackground(Ui.box(this, Ui.surface(this), 28));
         panel.setPadding(Ui.dp(this, 22), Ui.dp(this, 22), Ui.dp(this, 22), Ui.dp(this, 18));
@@ -471,7 +474,13 @@ public final class MainActivity extends Activity {
             go.setText(T.f("Switch to %s", (modeList.size() > 1 ? (modeLabel(mode).isEmpty() ? mode : modeLabel(mode)) + " · " : "") + rateLabel(pick[1]) + " · " + pick[2] + " bit"));
         };
         redraw[0].run();
-        Ui.tap(go, () -> { dialog.dismiss(); applyCodec(name, family, modeList.get(Math.min(pick[0], modeList.size() - 1)), pick[1], pick[2]); });
+        Ui.tap(go, () -> {
+            dialog.dismiss();
+            String chosen = modeList.get(Math.min(pick[0], modeList.size() - 1));
+            // The codec in use is already set exactly like this: nothing to switch.
+            if (playingThis && chosen.equals(playingMode) && pick[1] == playingRate && pick[2] == playingBits) return;
+            applyCodec(name, family, chosen, pick[1], pick[2]);
+        });
         dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
         dialog.show();
     }
@@ -589,7 +598,7 @@ public final class MainActivity extends Activity {
         backButton.setVisibility(page.equals("home") ? View.GONE : View.VISIBLE);
         body.removeAllViews();
         if (error != null) {
-            tip("session".equals(errorKind) ? "Module connection failed" : "AHALLE module unavailable", error);
+            tip("starting".equals(errorKind) ? "AHALLE is still starting" : "session".equals(errorKind) ? "Module connection failed" : "AHALLE module unavailable", error);
             row("Request root and retry", "Request root and reconnect", () -> refresh(true));
             row("Open KernelSU", "Check AHALLE's root access in KernelSU", this::openKernelSu);
             row("Report a problem", "Saves a report and opens the GitHub issue form", this::reportProblem);
@@ -629,8 +638,37 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(Ui.dp(this, 8), Ui.dp(this, 8)); dotParams.rightMargin = Ui.dp(this, 7);
         status.addView(dot, dotParams);
         status.addView(Ui.text(this, pill, 11, 0xFFFFFFFF, true));
-        Ui.tap(status, () -> show("module"));
         top.addView(status);
+        final float unit = Ui.dp(this, 1);
+        View reload = new View(this) {
+            private final android.graphics.Paint line = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            private final android.graphics.Path head = new android.graphics.Path();
+            // A circular arrow drawn around the exact centre of the button, so no font metrics can shift it.
+            @Override protected void onDraw(android.graphics.Canvas canvas) {
+                float cx = getWidth() / 2f, cy = getHeight() / 2f, r = 6.5f * unit;
+                line.setColor(0xFFFFFFFF); line.setStyle(android.graphics.Paint.Style.STROKE); line.setStrokeWidth(1.8f * unit);
+                line.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                canvas.drawArc(new android.graphics.RectF(cx - r, cy - r, cx + r, cy + r), -60, 290, false, line);
+                double end = Math.toRadians(230);
+                float ex = cx + (float) (r * Math.cos(end)), ey = cy + (float) (r * Math.sin(end));
+                float tx = (float) -Math.sin(end), ty = (float) Math.cos(end), nx = (float) Math.cos(end), ny = (float) Math.sin(end);
+                head.reset();
+                head.moveTo(ex + tx * 4.5f * unit, ey + ty * 4.5f * unit);
+                head.lineTo(ex + nx * 3.6f * unit, ey + ny * 3.6f * unit);
+                head.lineTo(ex - nx * 3.6f * unit, ey - ny * 3.6f * unit);
+                head.close();
+                line.setStyle(android.graphics.Paint.Style.FILL);
+                canvas.drawPath(head, line);
+            }
+        };
+        reload.setBackground(Ui.box(this, 0x59000000, 15));
+        reload.setContentDescription(T.t("Refresh"));
+        LinearLayout.LayoutParams reloadParams = new LinearLayout.LayoutParams(Ui.dp(this, 30), Ui.dp(this, 30));
+        reloadParams.leftMargin = Ui.dp(this, 8);
+        Ui.tap(reload, () -> { forcePlayback = true; spinReload = true; spin(reload); refresh(true); });
+        // The icon turns until the module answers; automatic refreshes stay still.
+        if (spinReload && refreshing) spin(reload);
+        top.addView(reload, reloadParams);
         hero.addView(top);
         if (loading || on || enabling) hero.addView(Ui.text(this, enabling ? "Bluetooth restarts for a moment." : loading ? (connectStart > 0 && System.currentTimeMillis() - connectStart > 3000 ? "Run AHALLE through a root manager such as KernelSU, or grant AHALLE su permission." : "Connecting to module…") : connectionName(), 15, 0xFFFFFFFF, false));
         TextView big = Ui.text(this, switching ? switchTarget : enabling ? "Enabling…" : on ? codec.optString("name", "Unknown codec") : loading ? "" : "Connect a headset", 32, locked ? 0xFFFFFFFF : Ui.MINT, true);
@@ -647,6 +685,9 @@ public final class MainActivity extends Activity {
             lp.topMargin = Ui.dp(this, 14);
             hero.addView(bar, lp);
         }
+        TextView phone = Ui.text(this, Build.MODEL + " · " + Build.VERSION.INCREMENTAL, 11, 0x99FFFFFF, false);
+        phone.setPadding(0, Ui.dp(this, 12), 0, 0);
+        hero.addView(phone);
         add(hero);
         updateBanner();
         if (state.equals("inactive") && !loading) {
@@ -723,9 +764,11 @@ public final class MainActivity extends Activity {
             line.addView(current ? Ui.chip(this, "IN USE", 0x40000000, 0xFFFFFFFF)
                 : peer == null ? Ui.chip(this, "UNSUPPORTED", 0x22808080, secondary())
                 : Ui.chip(this, selectable ? (choiceCount(peer) == 1 ? "SWITCH" : "OPTIONS") : "INFO", selectable ? Ui.TEAL : 0x22808080, selectable ? 0xFFFFFFFF : secondary()));
+            final boolean again = current && selectable && choiceCount(peer) > 1;
+            if (again) line.addView(Ui.text(this, "›", 22, 0xE6FFFFFF, false));
             card.addView(line);
             if (peer == null || (working && switchTarget != null)) card.setAlpha(0.75f);
-            if (selectable && !working && !current) Ui.tap(card, () -> chooseCodec(peer));
+            if (selectable && !working && (!current || again)) Ui.tap(card, () -> chooseCodec(peer));
             add(card);
         }
     }
@@ -802,6 +845,7 @@ public final class MainActivity extends Activity {
         row("Language", languageName(), this::pickLanguage);
         section("Updates");
         updatesCard();
+        row("Update channel", UpdateCheck.beta(this) ? "Beta" : "Stable", this::pickChannel);
         row("Check now", null, this::checkUpdateNow, !updateBusy);
         section("If something seems wrong");
         row("Check again", "Reload module status", () -> perform("Checking", () -> { moduleStatus = api.call("control", 30, "status"); return "OK:Updated."; }), !working);
@@ -814,6 +858,25 @@ public final class MainActivity extends Activity {
         row("Test reports", "Tried it on another phone? Report the result, success or failure, with the model and firmware. Use Save report.", null);
     }
     private boolean updateBusy;
+    private void pickChannel() {
+        List<String> labels = new ArrayList<>();
+        labels.add(T.t("Stable") + " · " + T.t("Tested releases only."));
+        labels.add(T.t("Beta") + " · " + T.t("New builds before they are final. May have bugs. You also get stable releases."));
+        choose("Update channel", labels, which -> {
+            boolean beta = which == 1;
+            if (beta == UpdateCheck.beta(this)) return;
+            UpdateCheck.channel(this, beta);
+            if (UpdateCheck.enabled(this)) autoCheckUpdate();
+            render();
+        });
+    }
+    private boolean spinReload;
+    private void spin(View icon) {
+        android.animation.ObjectAnimator turn = android.animation.ObjectAnimator.ofFloat(icon, View.ROTATION, 0f, 360f);
+        turn.setDuration(900); turn.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+        turn.setInterpolator(new android.view.animation.LinearInterpolator());
+        turn.start();
+    }
     private String versionName() {
         try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "0"; }
     }
@@ -913,7 +976,7 @@ public final class MainActivity extends Activity {
         LinearLayout id = Ui.card(this, 24, 20);
         id.addView(Ui.text(this, "AHALLE", 26, primary(), true));
         id.addView(Ui.text(this, "aptX HD · Adaptive · LL · Lossless Enabler", 14, secondary(), false));
-        TextView version = Ui.text(this, T.f("Version %s", "1.0.0"), 12, secondary(), false);
+        TextView version = Ui.text(this, T.f("Version %s", versionName()), 12, secondary(), false);
         version.setPadding(0, Ui.dp(this, 10), 0, 0); id.addView(version);
         add(id);
         LinearLayout credit = Ui.card(this, 20, 18);
