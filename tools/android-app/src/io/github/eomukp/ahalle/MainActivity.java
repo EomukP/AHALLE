@@ -146,7 +146,6 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onResume() {
         super.onResume(); resumed = true; ui.postDelayed(poll, 4000);
-        autoCheckUpdate();
         if (!btWatching) {
             android.content.IntentFilter filter = new android.content.IntentFilter();
             filter.addAction(android.bluetooth.BluetoothDevice.ACTION_ACL_CONNECTED);
@@ -690,7 +689,6 @@ public final class MainActivity extends Activity {
         phone.setPadding(0, Ui.dp(this, 12), 0, 0);
         hero.addView(phone);
         add(hero);
-        updateBanner();
         if (state.equals("inactive") && !loading) {
             LinearLayout offer = Ui.card(this, 20, 18);
             offer.setBackground(Ui.gradient(this, 0xFF0F766E, 0xFF0B5F58, 20));
@@ -844,28 +842,11 @@ public final class MainActivity extends Activity {
         section("App");
         row("Theme", themeName(), this::pickTheme);
         row("Language", languageName(), this::pickLanguage);
-        section("Updates");
-        updatesCard();
-        row("Update channel", UpdateCheck.beta(this) ? "Beta" : "Stable", this::pickChannel);
-        row("Check now", null, this::checkUpdateNow, !updateBusy);
         section("If something seems wrong");
         row("Check again", "Reload module status", () -> perform("Checking", () -> { moduleStatus = api.call("control", 30, "status"); return "OK:Updated."; }), !working);
         row("Enable again", "Apply again, e.g. after Bluetooth restarts", this::activate, !working && !busyEnabling);
         row("Save report", "Saves the report as a file only. Use it to send the report somewhere other than GitHub.", this::saveReport, !working);
         row("Report a problem", "Saves a report and opens GitHub's new issue page. Reports of it working are welcome too.", this::reportProblem, !working);
-    }
-    private boolean updateBusy;
-    private void pickChannel() {
-        List<String> labels = new ArrayList<>();
-        labels.add(T.t("Stable") + "\n" + T.t("Final releases only."));
-        labels.add(T.t("Beta") + "\n" + T.t("Final releases and test builds.") + "\n" + T.t("Test builds may have problems."));
-        choose("Update channel", labels, which -> {
-            boolean beta = which == 1;
-            if (beta == UpdateCheck.beta(this)) return;
-            UpdateCheck.channel(this, beta);
-            if (UpdateCheck.enabled(this)) autoCheckUpdate();
-            render();
-        });
     }
     private boolean spinReload;
     private void spin(View icon) {
@@ -876,58 +857,6 @@ public final class MainActivity extends Activity {
     }
     private String versionName() {
         try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "0"; }
-    }
-    private void updateBanner() {
-        final String version = UpdateCheck.newerVersion(this, versionName());
-        final String url = UpdateCheck.pageUrl(this);
-        if (version == null || url == null) return;
-        row(T.f("AHALLE %s is available", version), "Open", () -> {
-            try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); } catch (Exception e) { toast("Something went wrong"); }
-        });
-    }
-    private void updatesCard() {
-        LinearLayout card = Ui.card(this, 20, 18);
-        LinearLayout head = Ui.row(this);
-        LinearLayout words = Ui.column(this);
-        words.addView(Ui.text(this, "Check for updates", 16, primary(), true));
-        words.addView(Ui.text(this, "Look for a newer AHALLE on GitHub when the app opens.", 13, secondary(), false));
-        head.addView(words, new LinearLayout.LayoutParams(0, WRAP, 1f));
-        android.widget.Switch toggle = new android.widget.Switch(this);
-        toggle.setChecked(UpdateCheck.enabled(this));
-        toggle.setOnCheckedChangeListener((view, on) -> { UpdateCheck.enable(this, on); if (on) autoCheckUpdate(); render(); });
-        head.addView(toggle);
-        card.addView(head);
-        add(card);
-    }
-    /** Runs the check in the background when it is turned on and a day has passed. */
-    private void autoCheckUpdate() {
-        if (!UpdateCheck.due(this) || updateBusy) return;
-        updateBusy = true;
-        workers.execute(() -> { UpdateCheck.run(getApplicationContext()); ui.post(() -> { updateBusy = false; render(); }); });
-    }
-    /** Tells the user a newer release exists and offers to open its GitHub page. Nothing is downloaded. */
-    private void offerUpdate(String version) {
-        final String url = UpdateCheck.pageUrl(this);
-        AlertDialog.Builder box = new AlertDialog.Builder(this).setTitle(T.f("AHALLE %s is available", version));
-        if (url != null) box.setPositiveButton(T.t("Open release page"), (dialog, which) -> {
-            try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); } catch (Exception e) { toast("Something went wrong"); }
-        });
-        box.setNegativeButton(T.t("Later"), null).show();
-    }
-    private void checkUpdateNow() {
-        if (updateBusy) return;
-        updateBusy = true; render();
-        workers.execute(() -> {
-            final boolean done = UpdateCheck.run(getApplicationContext());
-            ui.post(() -> {
-                updateBusy = false;
-                final String newer = done ? UpdateCheck.newerVersion(this, versionName()) : null;
-                if (!done) toast("Could not check for updates.");
-                else if (newer == null) toast("You have the latest version.");
-                else offerUpdate(newer);
-                render();
-            });
-        });
     }
     private String report;
     private boolean openIssueAfterSave;

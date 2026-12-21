@@ -69,6 +69,15 @@ keep_session() {
 }
 allowed() { profile_target_allowed "$1"; }
 
+# An update installed over an active module deletes the old payload, but its bind mounts stay until
+# the next reboot. They hide the stock files, so the stock hashes can never match. Only a mount whose
+# source is a deleted file of this module's own payload is removed.
+drop_stale_mounts() {
+ "$BB" awk -v want="/adb/modules/${MODDIR##*/}/payload/" '$4 ~ /\/\/deleted$/ && index($4, want) { print $5 }' "${MOUNTINFO:-/proc/self/mountinfo}" | while read -r stale; do
+  log "removing a mount left by an earlier install: $stale"
+  "$BB" umount -l "$stale" 2>/dev/null || true
+ done
+}
 check_inputs() {
  [ -s "$MODDIR/inputs.sha256" ] || fail 'profile missing'
  count=0
@@ -222,12 +231,14 @@ case "${1:-status}" in
   fi
   ;;
  inputs-match) check_inputs;;
- preflight) check_inputs;check_payloads;log 'all input and payload hashes match; no mounts performed';;
+ drop-stale) drop_stale_mounts;;
+ preflight) drop_stale_mounts;check_inputs;check_payloads;log 'all input and payload hashes match; no mounts performed';;
  activate)
   trial_seconds=${2:-180}
   case "$trial_seconds" in ''|*[!0-9]*) fail 'invalid trial duration';;esac
   [ "$trial_seconds" -ge 60 ] && [ "$trial_seconds" -le 900 ] || fail 'trial duration must be 60..900 seconds'
   if recovery_pending;then fail 'active or unfinished recovery; run rollback before activating';fi
+  drop_stale_mounts
   check_inputs;check_payloads
   # Patch the HAL only when the phone clearly uses the path this build was made for.
   if [ -n "${HAL_KIND:-}" ];then

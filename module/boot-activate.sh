@@ -54,6 +54,8 @@ if [ "${1:-}" != manual ] && [ -f "$STATE/boot-attempt" ] && [ "$(cat "$STATE/bo
  echo 'Already attempted this framework session; skipped';exit 0
 fi
 echo "$session" > "$STATE/boot-attempt"
+# A module update installed over an active one leaves its old mounts until reboot; drop them first.
+$NS "$BB" sh "$MODDIR/control.sh" drop-stale >/dev/null 2>&1 || true
 # Generic package: a firmware update changes the stock files the patched ones were made from.
 # Make them again from the new stock files (only while nothing is mounted in this boot; the active
 # marker of an earlier boot is stale), or stay stock.

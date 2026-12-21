@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Removed the in-app update check, its Settings section and the INTERNET permission. KernelSU's own
+  update notice (module.prop updateJson) stays.
+- Fix: after a module update installed over an active AHALLE, the old bind mounts of the deleted
+  payload stayed until reboot and made the stock hash check fail ("input hash mismatch"). They are
+  now removed before the check.
+
 ## 1.0.0
 
 First release of AHALLE.

@@ -86,17 +86,16 @@ The app asks for as little as it can.
 | Permission | Why | If you refuse |
 |---|---|---|
 | Nearby devices | Android 12 and later. Lets the app notice when your headset connects, so it can set the codec you chose last time. Asked only while "Remember my codec" is on. | The app works, but it cannot restore your codec after a reconnect. |
-| Internet | Only for "Check for updates", which is off by default. It reads the latest release number from GitHub. | Nothing else uses the network. |
 | Root | Needed to read the module status and to change the codec. AHALLE uses the connection opened by KernelSU Action, or the su access you grant it. It can only call the module's own fixed scripts. | The app shows "AHALLE module unavailable". |
 
-The app does not ask for location, storage, notifications or contacts.
+The app does not ask for location, storage, notifications, contacts or the internet.
 
 ## Update the module
 
 Install the new zip over the old one in KernelSU and reboot. Your choice to keep it
 enabled stays.
 
-KernelSU checks GitHub for a newer AHALLE module on its own. It only tells you; you choose whether to install. The in-app update check is separate and is off by default.
+KernelSU checks GitHub for a newer AHALLE module on its own. It only tells you; you choose whether to install.
 
 ## Disable
 

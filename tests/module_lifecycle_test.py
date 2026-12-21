@@ -169,7 +169,7 @@ host_zygote() { echo 4242; }
         prefix = body.split(stop, 1)[0] + "echo reached\n"
         (self.d / "proofs").mkdir()
         (self.d / "hal-kind.sh").write_text((ROOT / "module/hal-kind.sh").read_text())
-        checks = "check_inputs() { :; }\ncheck_payloads() { :; }\nhost_zygote() { echo 4242; }\n"
+        checks = "drop_stale_mounts() { :; }\ncheck_inputs() { :; }\ncheck_payloads() { :; }\nhost_zygote() { echo 4242; }\n"
         sehs = "vendor.samsung.hardware.bluetooth.audio.ISehBluetoothAudioProviderFactory/default"
         aosp = "android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default"
         cases = {"seh": ([sehs], True), "aosp": ([aosp], False), "both": ([sehs, aosp], False), "unknown": ([], False)}
@@ -275,7 +275,7 @@ cat() { if [ "$1" = /proc/sys/kernel/random/boot_id ]; then echo test-boot; else
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(
                     calls.read_text().splitlines(),
-                    ["rollback", "preflight", "activate", "keep-verified"],
+                    ["drop-stale", "rollback", "preflight", "activate", "keep-verified"],
                 )
                 self.assertFalse(path.exists())
                 (self.state / "active").unlink()
@@ -730,6 +730,20 @@ else:
         run = subprocess.run(SHELL + [str(uninstall)], env=self.env, capture_output=True, text=True, timeout=5)
         self.assertEqual(run.returncode, 3, run.stderr)
         self.assertEqual((self.d / "pm-calls").read_text().splitlines(), ["path io.github.eomukp.ahalle", "uninstall io.github.eomukp.ahalle"])
+
+    def test_stale_mounts_of_a_replaced_payload_are_dropped(self):
+        helper = CONTROL[CONTROL.index("drop_stale_mounts()") : CONTROL.index("check_inputs()")]
+        base = "/adb/modules/" + self.d.name + "/payload/"
+        (self.d / "mountinfo").write_text(
+            f"1 0 254:81 {base}patched-a.so//deleted /vendor/lib64/a.so rw - f2fs /dev/x rw\n"
+            f"2 0 254:81 {base}patched-b.so /vendor/lib64/b.so rw - f2fs /dev/x rw\n"
+            f"3 0 254:81 /adb/modules/other/payload/c.so//deleted /vendor/lib64/c.so rw - f2fs /dev/x rw\n"
+        )
+        umount = self.d / "umount"
+        umount.write_text("#!/bin/sh\nprintf '%s\\n' \"$*\" >> " + shlex.quote(str(self.d / "umount-calls")) + "\n")
+        umount.chmod(0o755)
+        self.run_shell("log() { echo \"$*\"; }\n" + helper + 'MOUNTINFO="$MODDIR/mountinfo" drop_stale_mounts')
+        self.assertEqual((self.d / "umount-calls").read_text().splitlines(), ["-l /vendor/lib64/a.so"])
 
     def test_all_module_scripts_have_valid_shell_syntax(self):
         for script in (ROOT / "module").rglob("*.sh"):
